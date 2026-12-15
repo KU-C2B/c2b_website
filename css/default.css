@@ -126,7 +126,7 @@ h1 {
   border-color: #7aa8ff;
   margin: 10px 0px 10px 0px;
   padding: 0 0 0 60px;
-  background-image: url(../images/icons/h1icon.png);
+  background-image: url(../images/icons/h1icon.webp);
   background-repeat: no-repeat;
   background-position: 0 5px;
   background-size: 50px;
@@ -253,7 +253,7 @@ address {
     font-size: 7.5vw;
     margin: 1.5vw 0 1.5vw 0;
     padding: 0 0 0 12vw;
-    background-image: url(../images/icons/h1icon.png);
+    background-image: url(../images/icons/h1icon.webp);
     background-repeat: no-repeat;
     background-position: 0 1.5vw;
     background-size: 10vw;
