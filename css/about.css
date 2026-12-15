@@ -57,6 +57,13 @@
 
 .activity-table {
   border-collapse: collapse;
+  margin-inline: auto;
+}
+
+.activity-table caption {
+  text-align: center;
+  font-weight: bold;
+  padding-bottom: 0.5rem;
 }
 
 .activity-table th,
