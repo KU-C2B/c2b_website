@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>活動実績 | C.2.B project | ニコニコ系総合創作サークル</title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
-    <link rel="icon" href="images/favicon.ico" />
-    <link rel="apple-touch-icon" href="images/icon.png" />
+    <link rel="stylesheet" href="./css/work.css" />
+    <script src="./js/work.js" defer></script>
+    <link rel="icon" href="images/icons/favicon.ico" />
+    <link rel="apple-touch-icon" href="images/icons/icon.png" />
   </head>
 
   <body>
@@ -14,7 +16,7 @@
       <div class="logo">
         <a href="index.html"
           ><img
-            src="images/logo2023.png"
+            src="images/headders/logo2023.png"
             alt="C.2.B project"
             width="100%"
             height="auto"
@@ -61,7 +63,8 @@
           ></iframe
         >
       </section>
-      <section>
+
+      <!--リンク切れ<section>
         <h3>ニコニコミュニティ</h3>
         <iframe
           width="312"
@@ -75,12 +78,38 @@
             project</a
           ></iframe
         >
-      </section>
+      </section>-->
+
       <section>
         <h2>発行誌・CD</h2>
 
         <h3>イラスト合同誌 (2022～)</h3>
         <p>イラストをまとめた合同誌。各年度NFで頒布。</p>
+        <div class="cover-carousel" role="group" aria-label="イラスト合同誌のバックナンバー">
+          <div class="cover-track" tabindex="0" aria-label="イラスト合同誌の表紙一覧">
+            <figure>
+              <img src="./images/nf/2026/illust_book_cover.webp" alt="表紙" />
+              <figcaption>2026年 イラスト合同誌</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2025/illust_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2025年 イラスト合同誌</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2024/illust_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2024年 イラスト合同誌</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2023/books1.png" alt="表紙" loading="lazy" />
+              <figcaption>2023年 イラスト合同誌</figcaption>
+            </figure>
+          </div>
+
+          <div class="cover-controls" hidden>
+            <button type="button" data-step="-1" aria-label="新しい年度へ">◀</button>
+            <button type="button" data-step="1" aria-label="古い年度へ">▶</button>
+          </div>
+        </div>
 
         <h3>文字本 (2022～)</h3>
         <p>小説・エッセイ・短歌等をまとめた合同誌。各年度NFで頒布。</p>
@@ -214,7 +243,7 @@
     </main>
     <div class="muroto-mia-bottom">
       <a href="./muroto-mia.html">
-        <img src="./images/muroto_mia_bottom.png" alt="" />
+        <img src="./images/murotomia/muroto_mia_bottom.png" alt="" />
       </a>
     </div>
     <footer>
