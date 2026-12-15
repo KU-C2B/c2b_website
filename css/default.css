@@ -71,7 +71,7 @@ header {
 
 .main-navigation a {
   flex: 1;
-  color: #000;
+  color: #333;
   font-size: clamp(12px, 1.8vw, 20px);
   font-family: "Barlow Semi Condensed", sans-serif;
   font-weight: 600;
@@ -123,7 +123,7 @@ h1 {
   font-size: 40px;
   font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
   font-weight: 700;
-  color: #000;
+  color: #222;
   border-bottom: solid 2px;
   border-color: #7aa8ff;
   margin: 10px 0px 10px 0px;
