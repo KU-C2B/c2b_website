@@ -1,0 +1,76 @@
+.cover-carousel {
+  --cover-ratio: 4 / 5;
+  display: grid;
+  width: min(100%, 320px);
+  margin: 1rem auto 2rem;
+}
+
+.cover-track,
+.cover-controls {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.cover-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cover-track > figure {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.cover-track img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--cover-ratio);
+  object-fit: contain;
+}
+
+.cover-track figcaption {
+  padding: 0.5rem 0;
+  text-align: center;
+}
+
+.cover-controls:not([hidden]) {
+  z-index: 1;
+  display: flex;
+  align-self: start;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: var(--cover-ratio);
+  padding-inline: 0.25rem;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.cover-controls button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 35%);
+  color: white;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.cover-controls button:hover,
+.cover-controls button:focus-visible {
+  background: rgb(0 0 0 / 65%);
+}
+
+.cover-controls button[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-track { scroll-behavior: auto; }
+}

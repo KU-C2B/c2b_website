@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>活動実績 | C.2.B project | ニコニコ系総合創作サークル</title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
-    <link rel="icon" href="images/favicon.ico" />
-    <link rel="apple-touch-icon" href="images/icon.png" />
+    <link rel="stylesheet" href="./css/work.css" />
+    <script src="./js/work.js" defer></script>
+    <link rel="icon" href="images/icons/favicon.ico" />
+    <link rel="apple-touch-icon" href="images/icons/icon.png" />
   </head>
 
   <body>
@@ -14,7 +16,7 @@
       <div class="logo">
         <a href="index.html"
           ><img
-            src="images/logo2023.png"
+            src="images/headders/logo2023.png"
             alt="C.2.B project"
             width="100%"
             height="auto"
@@ -61,7 +63,8 @@
           ></iframe
         >
       </section>
-      <section>
+
+      <!--リンク切れ<section>
         <h3>ニコニコミュニティ</h3>
         <iframe
           width="312"
@@ -75,31 +78,129 @@
             project</a
           ></iframe
         >
-      </section>
+      </section>-->
+
       <section>
         <h2>発行誌・CD</h2>
-        <h3>C.2.B project 合同誌 (2017/2018/2019/2021/2022/2023/2024/2025)</h3>
-        <p>
-          イラスト・小説など。各年度NFにて頒布。2022年以降は、イラスト・文字本の2冊に分かれている。
-        </p>
-        <h3>C.2.B Compilation</h3>
+
+        <h3>イラスト合同誌 (2022～)</h3>
+        <p>イラストをまとめた合同誌。各年度NFで頒布。</p>
+        <div class="cover-carousel" role="group" aria-label="イラスト合同誌のバックナンバー">
+          <div class="cover-track" tabindex="0" aria-label="イラスト合同誌の表紙一覧">
+            <figure>
+              <img src="./images/nf/2026/illust_book_cover.webp" alt="表紙" />
+              <figcaption>2026年 イラスト合同誌</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2025/illust_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2025年 イラスト合同誌</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2024/illust_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2024年 イラスト合同誌</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2023/illust_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2023年 イラスト合同誌</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2022/illust_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2022年 イラスト合同誌</figcaption>
+            </figure>
+          </div>
+
+          <div class="cover-controls" hidden>
+            <button type="button" data-step="-1" aria-label="新しい年度へ">◀</button>
+            <button type="button" data-step="1" aria-label="古い年度へ">▶</button>
+          </div>
+        </div>
+
+        <h3>文字本 (2022～)</h3>
+        <p>小説・エッセイ・短歌等をまとめた合同誌。各年度NFで頒布。</p>
+        <div class="cover-carousel" role="group" aria-label="文字本のバックナンバー">
+          <div class="cover-track" tabindex="0" aria-label="文字本の表紙一覧">
+            <figure>
+              <img src="./images/nf/2026/text_book_cover.jpg" alt="表紙" />
+              <figcaption>2026年 文字本</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2025/text_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2025年 文字本</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2024/text_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2024年 文字本</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2023/text_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2023年 文字本</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2022/text_book_cover.png" alt="表紙" loading="lazy" />
+              <figcaption>2022年 文字本</figcaption>
+            </figure>
+          </div>
+
+          <div class="cover-controls" hidden>
+            <button type="button" data-step="-1" aria-label="新しい年度へ">◀</button>
+            <button type="button" data-step="1" aria-label="古い年度へ">▶</button>
+          </div>
+        </div>
+
+        <h3>C.2.B Compilation (2017～)</h3>
         <p>ボカロ曲・インスト曲などのコンピレーションCD。各年度NFにて頒布。</p>
-        <h4>各年度詳細</h4>
-        <ul>
-          <li>2017: 無印</li>
-          <li>2018: 2nd mix</li>
-          <li>2019: 3rd mix</li>
-          <li>2021: 4 VOCALOID Mix</li>
-          <li>2022: 5</li>
-          <li>2023: 6 セカイとモノガタリの音楽</li>
-          <li>2024: 7 -室戸みあのために-</li>
-          <li>
-            2025:
-            <a href="./nf/2025/compilation/index.html"
-              >8 -イチかバチかのモラトリア∞-</a
-            >
-          </li>
-        </ul>
+        <div class="cover-carousel" role="group" aria-label="コンピのバックナンバー">
+          <div class="cover-track" tabindex="0" aria-label="コンピのジャケット一覧">
+            <figure>
+              <img src="./images/nf/2026/compilation_jacket.webp" alt="ジャケット" />
+              <figcaption>2026: 9 -第九惑星行脚</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2025/compilation_jacket.jpg" alt="ジャケット" loading="lazy" />
+              <figcaption>2025:
+                <a href="./nf/2025/compilation/index.html"
+                >8 -イチかバチかのモラトリア∞-</a
+                >
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2024/compilation_jacket.png" alt="ジャケット" loading="lazy" />
+              <figcaption>2024: 7 -室戸みあのために-</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/no_image.png" alt="ジャケット" loading="lazy" />
+              <figcaption>2023: 6 セカイとモノガタリの音楽</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2022/compilation_jacket.png" alt="ジャケット" loading="lazy" />
+              <figcaption>2022: 5</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2021/compilation_jacket.png" alt="ジャケット" loading="lazy" />
+              <figcaption>2021: 4 VOCALOID Mix</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2019/compilation_jacket.png" alt="ジャケット" loading="lazy" />
+              <figcaption>2019: 3rd mix</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/no_image.png" alt="ジャケット" loading="lazy" />
+              <figcaption>2018: 2nd mix</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/no_image.png" alt="ジャケット" loading="lazy" />
+              <figcaption>2017: 無印</figcaption>
+            </figure>
+          </div>
+
+          <div class="cover-controls" hidden>
+            <button type="button" data-step="-1" aria-label="新しい年度へ">◀</button>
+            <button type="button" data-step="1" aria-label="古い年度へ">▶</button>
+          </div>
+        </div>
+        
+        <h3>C.2.B project 合同誌 (2017～2021)</h3>
+        <p>イラスト・小説などをまとめた合同誌。2022以降はイラスト合同誌、文字本に分かれる。</p>
 
         <h3>Clash TO Beat the former Partners</h3>
         <p>ヒプマイ二次創作合同誌。2018年NFにて頒布。</p>
@@ -113,20 +214,44 @@
       <section>
         <h2>その他活動実績</h2>
         <h3>参加した即売会</h3>
+
+        <h4>
+            <a
+              href="https://comicomm.netlify.app/"
+              target="_blank"
+              >Commic Community</a
+            >
+        </h4>
+        <ul>
+          <li>CC10(2026NF)</li>
+          <li>CC08(2025NF)</li>
+          <li>CC07(2025春)</li>
+          <li>CC06(2024NF)</li>
+          <li>CC05(2023NF)</li>
+          <li>CC03(2019NF)</li>
+          <li>CC02(2018NF)</li>
+          <li>CC01(2017NF)</li>
+        </ul>
+
+        <h4>コミックマーケット</h4>
+        <ul>
+          <li>コミックマーケット83(2012冬)</li>
+          <li>コミックマーケット82(2012夏)</li>
+          <li>コミックマーケット81(2011冬)</li>
+          <li>コミックマーケット80(2011夏)</li>
+        </ul>
+
+        <h4>その他</h4>
+        <ul>
+          <li>こみっくトレジャー19(2012冬)</li>
+        </ul>
+
+        <h3>学祭(NovemberFestival、NF)</h3>
         <dl>
-          <dt>Comic Community06(2024NF)</dt>
-          <dt>Comic Community05(2023NF)</dt>
-          <dt>Comic Community03(2019NF)</dt>
-          <dt>Comic Community02(2018NF)</dt>
-          <dt>Comic Community01(2017NF)</dt>
-          <dt>コミックマーケット83(2012冬)</dt>
-          <dt>コミックマーケット82(2012夏)</dt>
-          <dt>こみっくトレジャー19(2012冬)</dt>
-          <dt>コミックマーケット81(2011冬)</dt>
-          <dt>コミックマーケット80(2011夏)</dt>
-        </dl>
-        <h3>学園祭(NovemberFestival、NF)</h3>
-        <dl>
+          <dt>
+            ニコニコ京会議2026
+            <a href="./nf/2026/">NFページはこちら！</a>
+          </dt>
           <dt>
             ニコニコ京会議2025
             <a href="./nf/2025/">NFページはこちら！</a>
@@ -162,11 +287,11 @@
           </dt>
           <dt>ステージ企画(バーチャルライブ/ゲーム実況/歌ってみた)(2019)</dt>
           <dt>謎解きクイズラリー(2017)</dt>
-          <dt>ニコニコ縁日/超縁日(2015,2017,2019)</dt>
-          <dt>ニコニコカフェ(2010,2011,2013,2014,2016,2018)</dt>
+          <dt>ニコニコ縁日/超縁日(2015, 2017, 2019)</dt>
+          <dt>ニコニコカフェ(2010, 2011, 2013, 2014, 2016, 2018)</dt>
           <dt>ニコニコカジノ&ゲームセンター(2011～2017)</dt>
           <dt>
-            踊ってみた!!!!（クスノキ前、オンライン）(2011,2012,2014～2019,2020,2021)
+            踊ってみた!!!!（クスノキ前、オンライン）(2011, 2012, 2014～2019, 2020, 2021)
           </dt>
         </dl>
         <h3>その他頒布物</h3>
@@ -183,7 +308,7 @@
     </main>
     <div class="muroto-mia-bottom">
       <a href="./muroto-mia.html">
-        <img src="./images/muroto_mia_bottom.png" alt="" />
+        <img src="./images/murotomia/muroto_mia_bottom.png" alt="" />
       </a>
     </div>
     <footer>
