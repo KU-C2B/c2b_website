@@ -54,3 +54,22 @@
 #aboutus {
   margin-left: 0;
 }
+
+.activity-table {
+  border-collapse: collapse;
+  margin-inline: auto;
+}
+
+.activity-table caption {
+  text-align: center;
+  font-weight: bold;
+  padding-bottom: 0.5rem;
+}
+
+.activity-table th,
+.activity-table td {
+  border: 1px solid #999;
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
