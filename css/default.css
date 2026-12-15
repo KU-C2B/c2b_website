@@ -73,7 +73,8 @@ header {
   flex: 1;
   color: #000;
   font-size: clamp(12px, 1.8vw, 20px);
-  font-family: Courier, sans-serif;
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 600;
   padding: 4px 0;
   position: relative;
 }
@@ -120,7 +121,8 @@ main {
 
 h1 {
   font-size: 40px;
-  font-family: fantasy, serif;
+  font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
+  font-weight: 700;
   color: #000;
   border-bottom: solid 2px;
   border-color: #7aa8ff;
