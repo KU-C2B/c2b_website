@@ -18,4 +18,6 @@ RewriteRule ^sinkan\.html$ /sinkan [R=301,L]
 
 RewriteCond %{REQUEST_URI} ^/sinkan/?$
 RewriteRule ^sinkan/?$ /sinkan/2026 [R=302,L]
+
+RewriteRule ^sinkan/2026_1(?:/index\.html|/)?$ /sinkan/2026/ [R=301,L]
 # END SYSTEM HTTPS SETTING
