@@ -71,6 +71,12 @@
   cursor: default;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .cover-track img {
+    transform: scale(var(--cover-scale, 1));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cover-track { scroll-behavior: auto; }
 }
