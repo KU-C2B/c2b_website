@@ -47,8 +47,7 @@ img {
 }
 
 header {
-  margin-top: 15px;
-  padding: 0px 0 30px;
+  padding: 0 0 1rem;
 }
 
 .main-navigation {
@@ -80,12 +79,12 @@ header {
 .main-navigation a {
   flex: 1;
   color: #666;
-  font-size: clamp(10px, 1.8vw, 15px);
+  font-size: clamp(8px, 1.8vw, 15px);
   font-family: "Barlow Semi Condensed", sans-serif;
   font-weight: 600;
   display: grid;
   place-items: center;
-  min-height: 44px;
+  min-height: 30px;
   padding: 15px 2px;
   position: relative;
   isolation: isolate;
@@ -208,7 +207,6 @@ h1 {
   color: #111;
   border-bottom: 3px solid #7aa8ff;
   border-image: var(--heading-rainbow) 1;
-  margin: 10px 0;
 }
 
 h1:where(:not(:has(img), .h1-custom)) {
@@ -216,7 +214,7 @@ h1:where(:not(:has(img), .h1-custom)) {
   align-items: center;
   gap: 0.3em;
   line-height: 1.25;
-  padding-bottom: 0.2em;
+  padding-bottom: 0.5em;
   white-space: nowrap;
 }
 
@@ -337,10 +335,6 @@ html {
   画面サイズが560px以下の場合ここの記述が適用される
   スマホ用のスタイル
   */
-
-  .logo img {
-    margin-bottom: 15px;
-  }
 
   .sp {
     display: none;
