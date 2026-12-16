@@ -47,11 +47,11 @@ img {
 }
 
 header {
-  padding: 0 0 1rem;
+  padding: 0 0 2rem;
 }
 
 .main-navigation {
-  margin: 1rem clamp(1rem, 2.5vw, 2rem) 1.25rem;
+  margin: 1rem clamp(1rem, 2.5vw, 2rem) 0;
   background: white;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -207,6 +207,7 @@ h1 {
   color: #111;
   border-bottom: 3px solid #7aa8ff;
   border-image: var(--heading-rainbow) 1;
+  padding: 0 10px;
 }
 
 h1:where(:not(:has(img), .h1-custom)) {
@@ -214,7 +215,7 @@ h1:where(:not(:has(img), .h1-custom)) {
   align-items: center;
   gap: 0.3em;
   line-height: 1.25;
-  padding-bottom: 0.5em;
+  padding-bottom: 0.2em;
   white-space: nowrap;
 }
 
@@ -223,7 +224,7 @@ h1:where(:not(:has(img), .h1-custom))::before {
   flex: 0 0 1em;
   height: 1em;
   background: url("../images/icons/h1icon.webp") center / contain no-repeat;
-  transform: scale(1.3);
+  transform: scale(1.4);
 }
 
 h1.h1-wrap {
@@ -239,13 +240,27 @@ h2 {
   font-size: 18px;
   font-family: sans-serif;
   line-height: 1.6;
-  margin-top: 50px;
+  margin-top: 0;
   margin-bottom: 20px;
   text-indent: 0em;
   background: #111;
   padding: 0.8rem 2rem;
   position: relative;
   color: #f2f4f8;
+}
+
+/* セクション間と、同じセクション内の見出し間に余白を取る。 */
+:where(main > section + section, main article + article):where(:has(> h2:first-child)),
+:where(main) h2:where(:not(:first-child)) {
+  margin-block-start: 50px;
+}
+
+:where(main) h1 {
+  margin-block-end: 1rem;
+}
+
+:where(main h1) + h2 {
+  margin-block-start: 0;
 }
 
 h2 a {
@@ -347,7 +362,7 @@ html {
   }
 
   h1 {
-    margin: 1.5vw 0;
+    margin-block-start: 0;
   }
 
   .copyright {
