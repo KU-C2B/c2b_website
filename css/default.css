@@ -51,7 +51,7 @@ header {
 }
 
 .main-navigation {
-  margin: 1rem clamp(1rem, 2.5vw, 2rem) 0;
+  margin: 1rem clamp(0.3rem, 1.5vw, 2rem) 0;
   background: white;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -78,8 +78,8 @@ header {
 
 .main-navigation a {
   flex: 1;
-  color: #666;
-  font-size: clamp(8px, 1.8vw, 15px);
+  color: #444;
+  font-size: 18px;
   font-family: "Barlow Semi Condensed", sans-serif;
   font-weight: 600;
   display: grid;
@@ -88,6 +88,7 @@ header {
   padding: 15px 2px;
   position: relative;
   isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :root {
@@ -186,8 +187,17 @@ header {
   pointer-events: none;
 }
 
-.main-navigation a:is(:hover, :focus-visible)::before {
+.main-navigation a:is(:hover, :focus-visible, :active)::before {
   background-color: #efefef;
+}
+
+.main-navigation a:focus-visible {
+  outline: none;
+}
+
+.main-navigation a:focus-visible::before {
+  outline: 2px solid #666;
+  outline-offset: -2px;
 }
 
 main {
