@@ -11,8 +11,9 @@ document.querySelectorAll(".main-navigation").forEach((nav, index) => {
   toggle.className = "nav-toggle";
   toggle.setAttribute("aria-controls", links.id);
   toggle.setAttribute("aria-expanded", "false");
-  toggle.append(icon, "メニュー");
-  nav.prepend(toggle);
+  toggle.setAttribute("aria-label", "メニュー");
+  toggle.append(icon);
+  links.before(toggle);
 
   toggle.addEventListener("click", () => {
     const isOpen = toggle.getAttribute("aria-expanded") === "true";
