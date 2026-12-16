@@ -19,6 +19,14 @@ document.querySelectorAll(".main-navigation").forEach((nav, index) => {
     toggle.setAttribute("aria-expanded", String(!isOpen));
   });
 
+  document.addEventListener("click", (event) => {
+    if (toggle.getAttribute("aria-expanded") !== "true" || nav.contains(event.target)) return;
+
+    const returnFocus = links.contains(document.activeElement);
+    toggle.setAttribute("aria-expanded", "false");
+    if (returnFocus) toggle.focus();
+  });
+
   nav.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true" || !toggle.offsetWidth) {
       return;
