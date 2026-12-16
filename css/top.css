@@ -64,16 +64,17 @@ h2 {
   transform: translate(-50%, -50%);
 }
 
+.two-columns {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem;
+}
+
 /* PC表示 */
 @media screen and (min-width: 769px) {
   .two-columns {
-    display: flex;
-    justify-content: space-between;
-    gap: clamp(1.75rem, 4vw, 3rem);
-  }
-
-  #posts-and-my-list {
-    flex: 0 0 300px;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 34%);
+    gap: clamp(1rem, 2.5vw, 1.5rem);
   }
 
   .popup-window {

@@ -6,11 +6,17 @@
 }
 
 html {
+  --site-max-width: 1920px;
+  --nav-height: 4rem;
   scroll-behavior: smooth;
 }
 
+html:has(.main-navigation) {
+  scroll-padding-block-start: calc(var(--nav-height) + 0.75rem);
+}
+
 body {
-  max-width: 900px;
+  max-width: var(--site-max-width);
   margin: 0 auto 200px; /* バナー、室戸みあなどを考慮し余白を空けておく */
   font-size: 14px;
   line-height: 1.6;
@@ -50,14 +56,23 @@ header {
   padding: 0 0 2rem;
 }
 
+header:has(> .logo_nf + .social + .main-navigation) {
+  padding-block-start: var(--nav-height);
+}
+
 .main-navigation {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 20;
+  max-width: var(--site-max-width);
   --nav-glass-background: rgb(0 0 0 / 80%);
   --nav-glass-blur: blur(5px);
   --nav-glass-shadow: 0 2px 6px rgb(0 0 0 / 14%), inset 0 -1px 0 rgb(255 255 255 / 12%);
   --nav-foreground: #f7f7f7;
   --nav-hover: linear-gradient(160deg, rgba(0, 0, 0, 0.17), rgba(120, 120, 120, 0.06) 70%);
   --nav-pressed: linear-gradient(160deg, rgba(0, 0, 0, 0.23), rgba(120, 120, 120, 0.1) 70%);
-  margin: 0;
+  margin: 0 auto;
   background-color: var(--nav-glass-background);
   -webkit-backdrop-filter: var(--nav-glass-blur);
   backdrop-filter: var(--nav-glass-blur);
@@ -273,32 +288,14 @@ header {
     text-transform: uppercase;
   }
 
-  header:has(> .logo + .main-navigation) {
-    display: grid;
-    grid-template-areas: "banner";
-  }
-
-  header:has(> .logo + .main-navigation) > .logo,
-  header > .logo + .main-navigation {
-    grid-area: banner;
-  }
-
-  header > .logo + .main-navigation {
-    align-self: start;
-    z-index: 1;
-  }
 }
 
 @media (max-width: 767px) {
-  header:has(> .main-navigation > .nav-toggle) {
-    position: relative;
+  .main-navigation:not(:has(> .nav-toggle)) {
+    position: static;
   }
 
   .main-navigation:has(> .nav-toggle) {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    z-index: 20;
     display: flex;
     justify-content: space-between;
     background: none;
@@ -384,11 +381,11 @@ header {
     inset-block-start: 100%;
     inset-inline-end: 0;
     width: min(16rem, calc(100vw - 1.5rem));
-    max-height: calc(100vh - 4.5rem);
+    max-height: calc(100dvh - var(--nav-height));
     overflow-y: auto;
     grid-template-columns: minmax(0, 1fr);
     padding: 4px 6px;
-    border-radius: 0 0 20px 20px;
+    border-radius: 0 0 0 20px;
   }
 
   .main-navigation .nav-toggle[aria-expanded="false"] + ul {
@@ -429,7 +426,8 @@ header {
 }
 
 main {
-  margin: 0 clamp(1rem, 2.5vw, 2rem);
+  width: min(1040px, calc(100% - 2 * clamp(1rem, 2.5vw, 2rem)));
+  margin-inline: auto;
 }
 
 .logo img {

@@ -15,6 +15,13 @@ document.querySelectorAll(".main-navigation").forEach((nav, index) => {
   toggle.append(icon);
   links.before(toggle);
 
+  const updateNavHeight = () => {
+    const height = Math.ceil(nav.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--nav-height", height + "px");
+  };
+  updateNavHeight();
+  new ResizeObserver(updateNavHeight).observe(nav);
+
   toggle.addEventListener("click", () => {
     const isOpen = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", String(!isOpen));
