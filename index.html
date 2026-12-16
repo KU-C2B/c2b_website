@@ -11,7 +11,7 @@
       C.2.B project | ニコニコ系総合創作サークル | 京都大学 インカレサークル
     </title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
-    <link href="./css/top.css?202309240000" rel="stylesheet" type="text/css" />
+    <link href="./css/top.css?v=5" rel="stylesheet" type="text/css" />
     <link rel="icon" href="images/favicon.ico" />
     <link rel="apple-touch-icon" href="images/icons/icon.png" />
   </head>
@@ -33,17 +33,17 @@
         class="main-navigation"
       >
         <ul>
-          <li><a href="index.html">TOP</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="work.html">Works</a></li>
+          <li><a href="index.html"><span>TOP</span></a></li>
+          <li><a href="about.html"><span>About Us</span></a></li>
+          <li><a href="work.html"><span>Works</span></a></li>
           <!--<li><a href="term.html">Terms</a></li>-->
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="faq.html"><span>FAQ</span></a></li>
+          <li><a href="contact.html"><span>Contact</span></a></li>
         </ul>
       </nav>
     </header>
     <main>
-      <h1>C.2.B project へようこそ!</h1>
+      <h1>C.2.B project へようこそ！</h1>
       <section>
         <div>
           <img
@@ -73,33 +73,36 @@
           日時は年度によって変更の可能性あります。また、テスト期間中は例会はお休みです。
         </p>
         <h3>Discord</h3>
-        <p style="margin-bottom: 20px">
+        <p style="margin-bottom: 50px">
           創作カテゴリごとのチャンネルが充実しており、好きな時に好きなことについて語り合えます。
         </p>
       </section>
       <div class="two-columns">
+        <!--タイムラインはToo Many Requestsで取得できない-->
+        <!--個別ポストを埋め込み、適宜差し替える-->
         <section id="posts-and-my-list">
-          <a
-            class="twitter-timeline"
-            data-dnt="true"
-            data-theme="light"
-            data-link-color="#19CF86"
-            href="https://twitter.com/C2Bproject"
-            >Tweets by C2Bproject</a
-          >
+          <div class="featured-post">
+            <blockquote class="twitter-tweet" data-dnt="true">
+              <a href="https://twitter.com/C2Bproject/status/2124864980478730276">
+                XでC.2.B projectの投稿を見る
+              </a>
+            </blockquote>
+          </div>
           <script
             async
-            src="//platform.twitter.com/widgets.js"
+            src="https://platform.twitter.com/widgets.js"
             charset="utf-8"
           ></script>
           <h2>作品紹介</h2>
           <p>
-            サークル制作動画のマイリストです。<a href="work.html">もっと見る</a>
+            サークル制作動画のマイリストです。<br/>
+            <a href="work.html">もっと見る</a>
           </p>
           <iframe
+            class="mylist-embed"
             title="C.2.B projectマイリスト"
             width="234"
-            height="176"
+            height="184"
             src="https://ext.nicovideo.jp/thumb_mylist/55857234"
             loading="lazy"
             style="border: none"

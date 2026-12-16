@@ -39,7 +39,7 @@ a:hover {
 p {
   text-indent: 0em;
   font-family: sans-serif;
-  padding: 0.2em 0;
+  padding: 0.2em 1em;
 }
 
 img {
@@ -48,13 +48,21 @@ img {
 
 header {
   margin-top: 15px;
+  padding: 0px 0 30px;
+}
+
+.main-navigation {
+  margin: 1rem clamp(1rem, 2.5vw, 2rem) 1.25rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .main-navigation ul {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 10px 0;
+  padding: 4px 6px;
 }
 
 .main-navigation ul li {
@@ -71,12 +79,16 @@ header {
 
 .main-navigation a {
   flex: 1;
-  color: #333;
-  font-size: clamp(12px, 1.8vw, 20px);
+  color: #666;
+  font-size: clamp(10px, 1.8vw, 15px);
   font-family: "Barlow Semi Condensed", sans-serif;
   font-weight: 600;
-  padding: 4px 0;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 15px 2px;
   position: relative;
+  isolation: isolate;
 }
 
 :root {
@@ -89,7 +101,7 @@ header {
 }
 
 /* 各項目は、ナビ全幅のグラデーションのうち自分の範囲を表示する。 */
-@supports (background-clip: text) {
+@supports (clip-path: inset(0)) {
   .main-navigation ul {
     --nav-count: 5;
   }
@@ -115,8 +127,6 @@ header {
     margin-right: 0;
   }
 
-  .main-navigation a,
-  .main-navigation a::before,
   .main-navigation ul li:not(:last-child)::after {
     background-image: var(--heading-rainbow);
     background-size: calc(var(--nav-count) * 100%) 100%;
@@ -124,16 +134,11 @@ header {
     background-repeat: no-repeat;
   }
 
-  .main-navigation a {
-    background-clip: text;
-    color: transparent;
-  }
-
   .main-navigation ul li:not(:last-child)::after {
     content: "";
     position: absolute;
     inset: 0;
-    clip-path: inset(0 0 0 calc(100% - 2px));
+    clip-path: inset(15px 0 15px calc(100% - 2px));
     pointer-events: none;
   }
 
@@ -150,34 +155,40 @@ header {
   }
 }
 
-.main-navigation a:hover {
+.main-navigation a > span {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .main-navigation a:hover::before,
+  .main-navigation a:hover > span {
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .main-navigation a::before,
+  .main-navigation a > span {
+    transition: transform 80ms ease-out;
+  }
+}
+
+.main-navigation a:hover,
+.main-navigation a:focus-visible {
   text-decoration: none;
 }
 
 .main-navigation a::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background-color: #7aa8ff;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.1s ease-out;
+  inset: 5px 10px;
+  z-index: -1;
+  border-radius: 7px;
+  pointer-events: none;
 }
 
-/* ホバー時のアニメーション */
-.main-navigation a:hover::before {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* ホバーが外れた時のアニメーション */
-.main-navigation a:not(:hover)::before {
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.1s ease-out;
+.main-navigation a:is(:hover, :focus-visible)::before {
+  background-color: #efefef;
 }
 
 main {
@@ -187,14 +198,14 @@ main {
 .logo img {
   width: 100%;
   height: auto;
-  aspect-ratio: 900 / 239;
+  aspect-ratio: 3;
 }
 
 h1 {
   font-size: clamp(14px, 5.5vw, 35px);
   font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
   font-weight: 700;
-  color: #333;
+  color: #111;
   border-bottom: 3px solid #7aa8ff;
   border-image: var(--heading-rainbow) 1;
   margin: 10px 0;
@@ -227,14 +238,14 @@ h1 img {
 }
 
 h2 {
-  font-size: 20px;
+  font-size: 18px;
   font-family: sans-serif;
   line-height: 1.6;
-  margin-top: 30px;
+  margin-top: 50px;
   margin-bottom: 20px;
   text-indent: 0em;
-  background: #0f46ad;
-  padding: 0.5rem;
+  background: #111;
+  padding: 0.8rem 2rem;
   position: relative;
   color: #f2f4f8;
 }
@@ -251,7 +262,7 @@ h2:before {
   left: 0;
   border: none;
   border-bottom: solid 10px transparent;
-  border-right: solid 20px rgb(27, 37, 70);
+  border-right: solid 20px #555;
 }
 
 h3 {
@@ -274,7 +285,7 @@ address {
   text-align: center;
   display: block;
   border-radius: 12px 12px 12px 12px;
-  background: #8087b0;
+  background: #888;
   color: #ffffff;
   font-size: 13px;
   margin: 4rem 1rem;

@@ -261,14 +261,10 @@ h2::after {
   }
 }
 
-/* ナビゲーション */
-nav {
+/* 関連リンクのナビゲーション */
+nav:not(.main-navigation) {
   background: white;
   padding: 0;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.main-navigation {
-  margin: 1rem;
 }
