@@ -79,9 +79,9 @@ header {
 .main-navigation a {
   flex: 1;
   color: #555;
-  font-size: 18px;
+  font-size: 15px;
   font-family: "Barlow Semi Condensed", sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   display: grid;
   place-items: center;
   min-height: 30px;
@@ -321,8 +321,53 @@ main {
   aspect-ratio: 3;
 }
 
+.page-toc {
+  margin-block-end: 1.5rem;
+}
+
+.page-toc ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.page-toc a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #555;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.page-toc a:hover,
+.page-toc a:focus-visible {
+  background: #efefef;
+  color: #333;
+  text-decoration: none;
+}
+
+.page-toc a span {
+  color: #666;
+}
+
+@media (max-width: 767px) {
+  .page-toc ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 h1 {
-  font-size: clamp(16px, 7vw, 35px);
+  font-size: 30px; /* jsで設定 */
   font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
   font-weight: 700;
   color: #111;
