@@ -14,7 +14,7 @@ body {
   margin: 0 auto 200px; /* バナー、室戸みあなどを考慮し余白を空けておく */
   font-size: 14px;
   line-height: 1.6;
-  background-color: #ffffff;
+  background-color: #f9f9f9;
 }
 
 ul {
@@ -39,7 +39,7 @@ a:hover {
 p {
   text-indent: 0em;
   font-family: sans-serif;
-  padding: 0.2em 0;
+  padding: 0.2em 1em;
 }
 
 img {
@@ -47,14 +47,21 @@ img {
 }
 
 header {
-  margin-top: 15px;
+  padding: 0 0 2rem;
+}
+
+.main-navigation {
+  margin: 1rem clamp(1rem, 2.5vw, 2rem) 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .main-navigation ul {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 10px 0;
+  padding: 4px 6px;
 }
 
 .main-navigation ul li {
@@ -71,42 +78,116 @@ header {
 
 .main-navigation a {
   flex: 1;
-  color: #333;
-  font-size: clamp(12px, 1.8vw, 20px);
+  color: #666;
+  font-size: clamp(8px, 1.8vw, 15px);
   font-family: "Barlow Semi Condensed", sans-serif;
   font-weight: 600;
-  padding: 4px 0;
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  padding: 15px 2px;
   position: relative;
+  isolation: isolate;
 }
 
-.main-navigation a:hover {
+:root {
+  --heading-rainbow: linear-gradient(
+    in oklch to right,
+    oklch(55% 0.3 260),
+    oklch(80% 0.18 106),
+    oklch(55% 0.3 320)
+  );
+}
+
+/* 各項目は、ナビ全幅のグラデーションのうち自分の範囲を表示する。 */
+@supports (clip-path: inset(0)) {
+  .main-navigation ul {
+    --nav-count: 5;
+  }
+
+  .main-navigation ul:has(> li:nth-child(6)) {
+    --nav-count: 6;
+  }
+
+  .main-navigation ul li {
+    --nav-index: 0;
+    position: relative;
+    min-width: 0;
+  }
+
+  .main-navigation ul li:nth-child(2) { --nav-index: 1; }
+  .main-navigation ul li:nth-child(3) { --nav-index: 2; }
+  .main-navigation ul li:nth-child(4) { --nav-index: 3; }
+  .main-navigation ul li:nth-child(5) { --nav-index: 4; }
+  .main-navigation ul li:nth-child(6) { --nav-index: 5; }
+
+  .main-navigation ul li:not(:last-child) {
+    border-right: 0;
+    margin-right: 0;
+  }
+
+  .main-navigation ul li:not(:last-child)::after {
+    background-image: var(--heading-rainbow);
+    background-size: calc(var(--nav-count) * 100%) 100%;
+    background-position: calc(var(--nav-index) * 100% / (var(--nav-count) - 1)) center;
+    background-repeat: no-repeat;
+  }
+
+  .main-navigation ul li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: inset(15px 0 15px calc(100% - 2px));
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    .main-navigation a {
+      color: LinkText;
+      background: none;
+    }
+
+    .main-navigation ul li:not(:last-child)::after {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+.main-navigation a > span {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .main-navigation a:hover::before,
+  .main-navigation a:hover > span {
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .main-navigation a::before,
+  .main-navigation a > span {
+    transition: transform 80ms ease-out;
+  }
+}
+
+.main-navigation a:hover,
+.main-navigation a:focus-visible {
   text-decoration: none;
 }
 
 .main-navigation a::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background-color: #7aa8ff;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.1s ease-out;
+  inset: 5px 10px;
+  z-index: -1;
+  border-radius: 7px;
+  pointer-events: none;
 }
 
-/* ホバー時のアニメーション */
-.main-navigation a:hover::before {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* ホバーが外れた時のアニメーション */
-.main-navigation a:not(:hover)::before {
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.1s ease-out;
+.main-navigation a:is(:hover, :focus-visible)::before {
+  background-color: #efefef;
 }
 
 main {
@@ -116,42 +197,70 @@ main {
 .logo img {
   width: 100%;
   height: auto;
-  aspect-ratio: 900 / 239;
+  aspect-ratio: 3;
 }
 
 h1 {
-  font-size: 40px;
+  font-size: clamp(14px, 5.5vw, 35px);
   font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
   font-weight: 700;
-  color: #222;
-  border-bottom: solid 2px;
-  border-color: #7aa8ff;
-  margin: 10px 0px 10px 0px;
-  padding: 0 0 0 60px;
-  background-image: url(../images/icons/h1icon.webp);
-  background-repeat: no-repeat;
-  background-position: 0 5px;
-  background-size: 50px;
+  color: #111;
+  border-bottom: 3px solid #7aa8ff;
+  border-image: var(--heading-rainbow) 1;
+  padding: 0 10px;
+}
+
+h1:where(:not(:has(img), .h1-custom)) {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  line-height: 1.25;
+  padding-bottom: 0.2em;
+  white-space: nowrap;
+}
+
+h1:where(:not(:has(img), .h1-custom))::before {
+  content: "";
+  flex: 0 0 1em;
+  height: 1em;
+  background: url("../images/icons/h1icon.webp") center / contain no-repeat;
+  transform: scale(1.4);
+}
+
+h1.h1-wrap {
+  white-space: normal;
 }
 
 h1 img {
   height: 10vw;
+  max-width: 100%;
 }
 
 h2 {
-  font-size: 20px;
+  font-size: 18px;
   font-family: sans-serif;
   line-height: 1.6;
-  border-bottom: solid 1px;
-  border-bottom-color: #030;
-  border-color: #7aa8ff;
-  margin-top: 30px;
+  margin-top: 0;
   margin-bottom: 20px;
   text-indent: 0em;
-  background: #0f46ad;
-  padding: 0.5rem;
+  background: #111;
+  padding: 0.8rem 2rem;
   position: relative;
-  color: #fff;
+  color: #f2f4f8;
+}
+
+/* セクション間と、同じセクション内の見出し間に余白を取る。 */
+:where(main > section + section, main article + article):where(:has(> h2:first-child)),
+:where(main) h2:where(:not(:first-child)) {
+  margin-block-start: 50px;
+}
+
+:where(main) h1 {
+  margin-block-end: 1rem;
+}
+
+:where(main h1) + h2 {
+  margin-block-start: 0;
 }
 
 h2 a {
@@ -166,7 +275,7 @@ h2:before {
   left: 0;
   border: none;
   border-bottom: solid 10px transparent;
-  border-right: solid 20px rgb(6, 0, 56);
+  border-right: solid 20px #555;
 }
 
 h3 {
@@ -189,7 +298,7 @@ address {
   text-align: center;
   display: block;
   border-radius: 12px 12px 12px 12px;
-  background: #8087b0;
+  background: #888;
   color: #ffffff;
   font-size: 13px;
   margin: 4rem 1rem;
@@ -231,15 +340,16 @@ address {
   text-align: center;
 }
 
+/*スクロールバーを常に表示して、画面がずれるのを防ぐ*/
+html {
+  scrollbar-gutter: stable;
+}
+
 @media screen and (max-width: 560px) {
   /*
   画面サイズが560px以下の場合ここの記述が適用される
   スマホ用のスタイル
   */
-
-  .logo img {
-    margin-bottom: 15px;
-  }
 
   .sp {
     display: none;
@@ -252,13 +362,7 @@ address {
   }
 
   h1 {
-    font-size: 7.5vw;
-    margin: 1.5vw 0 1.5vw 0;
-    padding: 0 0 0 12vw;
-    background-image: url(../images/icons/h1icon.webp);
-    background-repeat: no-repeat;
-    background-position: 0 1.5vw;
-    background-size: 10vw;
+    margin-block-start: 0;
   }
 
   .copyright {

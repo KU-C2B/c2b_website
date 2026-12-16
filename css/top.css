@@ -1,12 +1,13 @@
-#posts-and-my-list p {
-  text-indent: 0px;
-  padding: 0px 32px;
+#posts-and-my-list .mylist-embed {
+  display: block;
+  width: 100%;
+  margin-block: 5px;
+  overflow: hidden;
 }
 
-#posts-and-my-list iframe {
-  display: block;
-  padding: 5px 23px;
-  overflow: hidden;
+.featured-post {
+  /* X's embed needs 300px, even in a narrow column. */
+  margin-inline: min(0px, calc((100% - 300px) / 2));
 }
 
 h2 {
@@ -68,11 +69,11 @@ h2 {
   .two-columns {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
+    gap: clamp(1.75rem, 4vw, 3rem);
   }
 
   #posts-and-my-list {
-    width: 280px;
+    flex: 0 0 300px;
   }
 
   .popup-window {
