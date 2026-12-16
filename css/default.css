@@ -78,7 +78,7 @@ header {
 
 .main-navigation a {
   flex: 1;
-  color: #444;
+  color: #555;
   font-size: 18px;
   font-family: "Barlow Semi Condensed", sans-serif;
   font-weight: 600;
@@ -95,7 +95,7 @@ header {
   --heading-rainbow: linear-gradient(
     in oklch to right,
     oklch(55% 0.3 260),
-    oklch(80% 0.18 106),
+    oklch(85% 0.2 106),
     oklch(55% 0.3 320)
   );
 }
@@ -198,6 +198,100 @@ header {
 .main-navigation a:focus-visible::before {
   outline: 2px solid #666;
   outline-offset: -2px;
+}
+
+.main-navigation .nav-toggle {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .main-navigation:has(> .nav-toggle) {
+    display: grid;
+    gap: 0.5rem;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .main-navigation .nav-toggle {
+    display: inline-flex;
+    justify-self: end;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    background: white;
+    color: #444;
+    font: inherit;
+    font-weight: 600;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .main-navigation .nav-toggle:active,
+  .main-navigation .nav-toggle[aria-expanded="true"] {
+    background: #efefef;
+  }
+
+  .nav-toggle-icon {
+    position: relative;
+    width: 1.15rem;
+    height: 0.85rem;
+    border-block: 2px solid currentColor;
+    color: inherit;
+  }
+
+  .nav-toggle-icon::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 2px solid currentColor;
+    transform: translateY(-50%);
+  }
+
+  .main-navigation .nav-toggle + ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4px 6px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .main-navigation .nav-toggle[aria-expanded="false"] + ul {
+    display: none;
+  }
+
+  .main-navigation .nav-toggle + ul li:not(:last-child) {
+    margin-right: 0;
+    border-right: 0;
+    border-bottom: 1px solid #ececec;
+  }
+
+  .main-navigation .nav-toggle + ul li {
+    position: relative;
+  }
+
+  .main-navigation .nav-toggle + ul li::after {
+    content: "";
+    position: absolute;
+    inset: 20% auto 20% 7px;
+    width: 3px;
+    border-radius: 2px;
+    background: #7aa8ff var(--heading-rainbow) no-repeat;
+    /* Enlarge the gradient so each narrow bar samples one of five stops. */
+    background-size: 20000% 100%;
+    background-position: calc(10% + min(var(--nav-index, 0), 4) * 20%) center;
+    clip-path: none;
+    pointer-events: none;
+  }
+
+  .main-navigation .nav-toggle + ul a {
+    justify-items: start;
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+    font-size: 16px;
+  }
 }
 
 main {
