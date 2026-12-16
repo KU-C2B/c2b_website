@@ -205,32 +205,45 @@ header {
 }
 
 @media (max-width: 767px) {
+  header:has(> .main-navigation > .nav-toggle) {
+    position: relative;
+  }
+
   .main-navigation:has(> .nav-toggle) {
-    display: grid;
-    gap: 0.5rem;
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.625rem;
+    z-index: 20;
+    margin: 0;
     background: transparent;
     box-shadow: none;
   }
 
   .main-navigation .nav-toggle {
     display: inline-flex;
-    justify-self: end;
     align-items: center;
     gap: 0.5em;
     min-height: 44px;
     padding: 0.5rem 0.85rem;
     border: 1px solid #e2e2e2;
     border-radius: 8px;
-    background: white;
     color: #444;
     font: inherit;
     font-weight: 600;
     -webkit-tap-highlight-color: transparent;
   }
 
+  .main-navigation .nav-toggle,
+  .main-navigation .nav-toggle + ul {
+    background-color: rgb(255 255 255 / 91%);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 2px 8px rgb(0 1 51 / 9%), inset 0 1px 0 rgb(255 255 255 / 70%);
+  }
+
   .main-navigation .nav-toggle:active,
   .main-navigation .nav-toggle[aria-expanded="true"] {
-    background: #efefef;
+    background-color: rgb(239 239 239 / 93%);
   }
 
   .nav-toggle-icon {
@@ -251,11 +264,15 @@ header {
 
   .main-navigation .nav-toggle + ul {
     display: grid;
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    width: min(16rem, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 4.5rem);
+    overflow-y: auto;
     grid-template-columns: minmax(0, 1fr);
     padding: 4px 6px;
-    background: white;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   }
 
   .main-navigation .nav-toggle[aria-expanded="false"] + ul {
@@ -305,7 +322,7 @@ main {
 }
 
 h1 {
-  font-size: clamp(14px, 5.5vw, 35px);
+  font-size: clamp(16px, 7vw, 35px);
   font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
   font-weight: 700;
   color: #111;
