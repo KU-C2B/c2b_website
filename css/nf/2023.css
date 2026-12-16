@@ -26,6 +26,7 @@ h2 {
 }
 
 body {
+  --site-max-width: 900px;
   width: 100%;
   background: none;
 }

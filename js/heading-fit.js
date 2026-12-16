@@ -18,7 +18,7 @@ function fitHeading(heading) {
     return text.getBoundingClientRect().right <= rightEdge;
   }
 
-  const maxSize = 35;
+  const maxSize = 30;
   if (fits(maxSize)) return;
 
   // Find the largest whole-pixel size that fits, including the flex gap and icon.

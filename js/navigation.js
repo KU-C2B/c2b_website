@@ -11,8 +11,16 @@ document.querySelectorAll(".main-navigation").forEach((nav, index) => {
   toggle.className = "nav-toggle";
   toggle.setAttribute("aria-controls", links.id);
   toggle.setAttribute("aria-expanded", "false");
-  toggle.append(icon, "メニュー");
-  nav.prepend(toggle);
+  toggle.setAttribute("aria-label", "メニュー");
+  toggle.append(icon);
+  links.before(toggle);
+
+  const updateNavHeight = () => {
+    const height = Math.ceil(nav.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--nav-height", height + "px");
+  };
+  updateNavHeight();
+  new ResizeObserver(updateNavHeight).observe(nav);
 
   toggle.addEventListener("click", () => {
     const isOpen = toggle.getAttribute("aria-expanded") === "true";

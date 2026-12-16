@@ -9,7 +9,8 @@
 }
 
 body {
-  max-width: 1200px;
+  --site-max-width: 1200px;
+  max-width: var(--site-max-width);
   margin: 0 auto;
   background: var(--background-color);
   font-family: var(--body-font);

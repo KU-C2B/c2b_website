@@ -13,36 +13,124 @@
     <script src="./js/heading-fit.js" defer></script>
   </head>
 
-  <body>
+  <body style="padding-top: 100px;">
     <header role="banner">
-      <div class="logo">
-        <a href="index.html"
-          ><img
-            src="images/top/header_2026.webp"
-            alt="C.2.B project"
-            width="100%"
-            height="auto"
-        /></a>
-      </div>
       <nav
         role="navigation"
         aria-label="メインナビゲーション"
         class="main-navigation"
       >
+        <a class="nav-brand" href="index.html"><span>C.2.B project</span></a>
         <ul>
           <li><a href="index.html"><span>TOP</span></a></li>
-          <li><a href="about.html"><span>About Us</span></a></li>
-          <li><a href="work.html"><span>Works</span></a></li>
-          <!--<li><a href="term.html">Terms</a></li>-->
+          <li><a href="about.html"><span>ABOUT</span></a></li>
+          <li><a href="work.html"><span>WORKS</span></a></li>
           <li><a href="faq.html"><span>FAQ</span></a></li>
-          <li><a href="contact.html"><span>Contact</span></a></li>
+          <li><a href="contact.html"><span>CONTACT</span></a></li>
         </ul>
       </nav>
     </header>
     <main>
       <h1>活動実績</h1>
+      <nav class="page-toc" aria-label="このページの目次">
+        <ul>
+          <li><a href="#events">イベント<span aria-hidden="true">↓</span></a></li>
+          <li><a href="#videos">投稿動画<span aria-hidden="true">↓</span></a></li>
+          <li><a href="#items">発行誌・CD<span aria-hidden="true">↓</span></a></li>
+          <li><a href="#other_items">その他頒布物<span aria-hidden="true">↓</span></a></li>
+        </ul>
+      </nav>
+
+      <section id="events">
+        <h2>イベント</h2>
+
+        <h3>NF</h3>
+        京都大学で毎年11月に開催されるNF (学祭) に出展しています。画像のキャプションをクリックすると特設サイトに移動します。
+        <div class="cover-carousel" role="group" aria-label="学祭">
+          <div class="cover-track" tabindex="0" aria-label="学祭一覧">
+            <figure>
+              <img src="./images/nf/2026/top.webp" alt="メインビジュアル" loading="lazy" />
+              <figcaption>
+                <a href="./nf/2026/index.html">ニコニコ京会議2025</a>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2025/top.webp" alt="メインビジュアル" loading="lazy" />
+              <figcaption>
+                <a href="./nf/2025/index.html">ニコニコ京会議2025</a>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2024/fair.webp" alt="メインビジュアル" loading="lazy" />
+              <figcaption>
+                <a href="./nf/2024/index.html">ニコニコ京会議2024</a>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="./images/nf/2023/top.webp" alt="メインビジュアル" loading="lazy" />
+              <figcaption>
+                <a href="./nf/2023/index.html">ニコニコ京会議2023</a>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="cover-controls" hidden>
+            <button type="button" data-step="-1" aria-label="新しい年度へ">◀</button>
+            <button type="button" data-step="1" aria-label="古い年度へ">▶</button>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <a
+              href="https://www.youtube.com/channel/UCO8-q2NwKiaYVZZkiPDJ5dg"
+              target="_blank"
+              >Vtuber企画(2021)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://twitter.com/C2Bproject/status/1375100561083654145?s=20"
+              target="_blank"
+              >ボカロPの曲をアコースティックしてみた・踊ってみた(2020)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://c2bpro.wixsite.com/2020"
+              target="_blank"
+              >オンラインNF(2020)</a
+            >
+          </li>
+          <li>ステージ企画(バーチャルライブ/ゲーム実況/歌ってみた)(2019)</li>
+          <li>謎解きクイズラリー(2017)</li>
+          <li>ニコニコ縁日/超縁日(2015, 2017, 2019)</li>
+          <li>ニコニコカフェ(2010, 2011, 2013, 2014, 2016, 2018)</li>
+          <li>ニコニコカジノ&ゲームセンター(2011～2017)</li>
+          <li>踊ってみた!!!!（クスノキ前、オンライン）(2011, 2012, 2014～2019, 2020, 2021)</li>
+        </ul>
+        
+        <h3>参加した即売会</h3>
+        <ul>
+          <li>
+            <a
+              href="https://comicomm.netlify.app/"
+              target="_blank"
+              >Commic Community</a
+            >: CC01～CC08, CC10
+          </li>
+        </ul>
+        <ul>
+          <li>
+            コミックマーケット80～83
+          </li>
+        </ul>
+        <ul>
+          <li>こみっくトレジャー19</li>
+        </ul>
+      </section>
+
       <section>
-        <h2>投稿動画</h2>
+        <h2 id="videos">投稿動画</h2>
         <iframe
           width="312"
           height="176"
@@ -68,23 +156,7 @@
         >
       </section>
 
-      <!--リンク切れ<section>
-        <h3>ニコニコミュニティ</h3>
-        <iframe
-          width="312"
-          height="176"
-          src="https://com.nicovideo.jp/thumb_community/co3530230"
-          scrolling="no"
-          style="border: solid 1px #ccc"
-          frameborder="0"
-          ><a href="https://com.nicovideo.jp/community/co3530230"
-            >【ニコニコ動画】京都大学ニコニコ動画系総合創作サークル C.2.B
-            project</a
-          ></iframe
-        >
-      </section>-->
-
-      <section>
+      <section id="items">
         <h2>発行誌・CD</h2>
 
         <h3>イラスト合同誌 (2022～)</h3>
@@ -202,109 +274,36 @@
             <button type="button" data-step="1" aria-label="古い年度へ">▶</button>
           </div>
         </div>
-        
-        <h3>C.2.B project 合同誌 (2017～2021)</h3>
-        <p>イラスト・小説などをまとめた合同誌。2022以降はイラスト合同誌、文字本に分かれる。</p>
-
-        <h3>Clash TO Beat the former Partners</h3>
-        <p>ヒプマイ二次創作合同誌。2018年NFにて頒布。</p>
-        <h3>CHUNIBYOUWISE</h3>
-        <p>コスプレ写真集。2017年NFにて頒布。</p>
-        <h3>妄想徒然草</h3>
-        <p>コミックマーケット82にて頒布。</p>
-        <h3>ニコマガ　2011NF</h3>
-        <p>2011年NovemberFestivalにて頒布。</p>
       </section>
-      <section>
-        <h2>その他活動実績</h2>
-        <h3>参加した即売会</h3>
 
-        <h4>
-            <a
-              href="https://comicomm.netlify.app/"
-              target="_blank"
-              >Commic Community</a
-            >
-        </h4>
+      <section id="other_items">
+        <h2>その他頒布物</h2>
+        <h3>合同誌</h3>
         <ul>
-          <li>CC10(2026NF)</li>
-          <li>CC08(2025NF)</li>
-          <li>CC07(2025春)</li>
-          <li>CC06(2024NF)</li>
-          <li>CC05(2023NF)</li>
-          <li>CC03(2019NF)</li>
-          <li>CC02(2018NF)</li>
-          <li>CC01(2017NF)</li>
+          <li>C.2.B project 合同誌 (2017～2021): イラスト・小説などをまとめた合同誌。2022以降はイラスト合同誌、文字本に分かれる。</li>
+          <li>Clash TO Beat the former Partners: ヒプマイ二次創作合同誌。2018年NFにて頒布。</li>
+          <li>CHUNIBYOUWISE: コスプレ写真集。2017年NFにて頒布。</li>
+          <li>妄想徒然草: コミックマーケット82にて頒布。</li>
+          <li>ニコマガ 2011NF: 2011年NFにて頒布。</li>
         </ul>
 
-        <h4>コミックマーケット</h4>
+        <h3>ゲーム</h3>
         <ul>
-          <li>コミックマーケット83(2012冬)</li>
-          <li>コミックマーケット82(2012夏)</li>
-          <li>コミックマーケット81(2011冬)</li>
-          <li>コミックマーケット80(2011夏)</li>
+          <li>HARCA: メンバーで制作したリズムゲーム。2023年NFにて頒布。</li>
         </ul>
 
-        <h4>その他</h4>
-        <ul>
-          <li>こみっくトレジャー19(2012冬)</li>
-        </ul>
-
-        <h3>学祭(NovemberFestival、NF)</h3>
+        <h3>VTuber・UTAU</h3>
         <ul>
           <li>
-            <a href="./nf/2026/index.html">ニコニコ京会議2026</a>
-          </li>
-          <li>
-            <a href="./nf/2025/index.html">ニコニコ京会議2025</a>
-          </li>
-          <li>
-            <a href="./nf/2024/index.html">ニコニコ京会議2024</a>
-          </li>
-          <li>
-            <a href="./nf/2023/index.html">ニコニコ京会議2023</a>
-          </li>
-          <li>
             <a
-              href="https://www.youtube.com/channel/UCO8-q2NwKiaYVZZkiPDJ5dg"
+              href="./muroto-mia.html"
               target="_blank"
-              >Vtuber企画(2021)</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://twitter.com/C2Bproject/status/1375100561083654145?s=20"
-              target="_blank"
-              >ボカロPの曲をアコースティックしてみた・踊ってみた(2020)</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://c2bpro.wixsite.com/2020"
-              target="_blank"
-              >オンラインNF(2020)</a
-            >
-          </li>
-          <li>ステージ企画(バーチャルライブ/ゲーム実況/歌ってみた)(2019)</li>
-          <li>謎解きクイズラリー(2017)</li>
-          <li>ニコニコ縁日/超縁日(2015, 2017, 2019)</li>
-          <li>ニコニコカフェ(2010, 2011, 2013, 2014, 2016, 2018)</li>
-          <li>ニコニコカジノ&ゲームセンター(2011～2017)</li>
-          <li>踊ってみた!!!!（クスノキ前、オンライン）(2011, 2012, 2014～2019, 2020, 2021)</li>
+              >室戸みあ</a
+            >:
+            メンバーで制作したキャラクター兼VTuber・UTAU音声ライブラリー。</li>
         </ul>
-
-        <h3>その他頒布物</h3>
-        <dl>
-          <h4>HARCA</h4>
-          <dd>メンバーで制作したリズムゲーム。2023年NFにて頒布。</dd>
-
-          <h4>室戸みあ</h4>
-          <dd>
-            メンバーで制作したキャラクター兼VTuber・UTAU音声ライブラリー。
-            UTAU音声配布ページは<a href="./muroto-mia.html">こちら</a>
-          </dd>
-        </dl>
       </section>
+
     </main>
     <div class="muroto-mia-bottom">
       <a href="./muroto-mia.html">
