@@ -20,7 +20,7 @@ document.querySelectorAll(".main-navigation").forEach((nav, index) => {
     document.documentElement.style.setProperty("--nav-height", height + "px");
   };
   updateNavHeight();
-  new ResizeObserver(updateNavHeight).observe(nav);
+  new ResizeObserver(updateNavHeight).observe(nav, { box: "border-box" });
 
   toggle.addEventListener("click", () => {
     const isOpen = toggle.getAttribute("aria-expanded") === "true";
