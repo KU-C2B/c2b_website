@@ -193,6 +193,7 @@ JavaScriptという言語を使うことで、HTML、CSSでは足りない複雑
 pngは読み込みに5億年掛かるので、できる限り[WebP変換](https://saruwakakun.com/tools/png-jpeg-to-webp/)等でWebPに変換して、トップの画像以外は遅延読み込み(`<img src="example.webp" loading="lazy">`)にするとよいです。
 
 サイズも調整し、1枚200KB以内、ページ全体で1.6MB前後になるようにするとよいです。
+- …というのが普通の基準ですが、fc2は貧弱らしいのでもっと小さくしたい
 
 #### その他のファイル
 
