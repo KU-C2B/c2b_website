@@ -20,6 +20,7 @@ html {
 }
 
 body {
+  --mia-overlay-width: min(20vw, 400px);
   max-width: var(--site-max-width);
   margin: 0 auto 200px; /* バナー、室戸みあなどを考慮し余白を空けておく */
   font-size: 14px;
@@ -164,7 +165,7 @@ h1:where(:not(:has(img), .h1-custom))::before {
   content: "";
   flex: 0 0 1em;
   height: 1em;
-  background: url("../images/icons/h1icon.webp") center / contain no-repeat;
+  background: url("../images/icons/niconico_logo_black.webp") center / contain no-repeat;
   transform: scale(1.4);
 }
 
@@ -233,16 +234,77 @@ address {
   font-style: normal;
 }
 
-.copyright {
-  clear: both;
-  padding: 2px;
-  text-align: center;
+.site-footer {
+  width: min(1040px, calc(100% - 2rem));
+  margin: 4rem auto 0;
+  border-top: 1px solid #ddd;
+}
+
+.site-footer-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 1rem 2rem;
+  padding: 1.5rem 1rem;
+}
+
+.site-footer-content img {
   display: block;
-  border-radius: 12px 12px 12px 12px;
-  background: #888;
-  color: #ffffff;
-  font-size: 13px;
-  margin: 4rem 1rem;
+  width: 120px;
+  height: auto;
+}
+
+.site-footer nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.site-footer nav a {
+  color: #555;
+  font-weight: 600;
+}
+
+.site-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.site-footer-meta small {
+  color: #666;
+}
+
+.site-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+body:has(.muroto-mia-bottom) {
+  margin-block-end: max(240px, calc(var(--mia-overlay-width) * 617 / 425 + 1rem));
+}
+
+.site-footer-social a:first-child img {
+  width: 36px;
+  height: 36px;
+}
+
+.site-footer-social img {
+  display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .site-footer-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .banner {
@@ -265,7 +327,7 @@ address {
   position: fixed;
   bottom: 0;
   right: 0;
-  width: min(20%, 400px);
+  width: var(--mia-overlay-width);
 }
 
 .muroto-mia-bottom img {
@@ -304,10 +366,6 @@ html {
 
   h1 {
     margin-block-start: 0;
-  }
-
-  .copyright {
-    margin: 2rem 1rem;
   }
 
   .banner {

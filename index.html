@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -22,12 +22,20 @@
   <body>
     <header class="has-header-image" role="banner">
       <div class="logo">
-        <img
-          src="images/top/header_2026.webp"
-          alt="C.2.B project"
-          width="900"
-          height="239"
-        />
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcset="images/top/header_2026_mini.webp"
+            width="1024"
+            height="341"
+          />
+          <img
+            src="images/top/header_2026.webp"
+            alt="C.2.B project"
+            width="900"
+            height="239"
+          />
+        </picture>
       </div>
       <!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->
       <nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">
@@ -157,9 +165,26 @@
         <img src="./images/murotomia/muroto_mia_bottom.webp" alt="室戸みあの画像" />
       </a>
     </div>
-    <footer>
-      <div class="copyright" id="copyright"></div>
+    <footer class="site-footer">
+      <div class="site-footer-content">
+        <a href="index.html"><img src="images/icons/c2b_logo_black.webp" alt="C.2.B project" loading="lazy" /></a>
+        <nav aria-label="フッターナビゲーション">
+          <ul>
+            <li><a href="index.html">TOP</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="work.html">WORKS</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer-meta">
+        <small>@C.2.B project</small>
+        <div class="site-footer-social">
+          <a href="https://www.nicovideo.jp/user/57936866/mylist/55857234"><img src="images/icons/niconico_logo_black.webp" alt="ニコニコ動画" width="24" height="24" loading="lazy" /></a>
+          <a href="https://twitter.com/C2Bproject"><img src="images/icons/x_logo_black.webp" alt="X" width="24" height="24" loading="lazy" /></a>
+        </div>
+      </div>
     </footer>
-    <script src="./js/copyright.js"></script>
   </body>
 </html>
