@@ -12,11 +12,11 @@
     </title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
     <link href="./css/navigation.css" rel="stylesheet" />
-    <link href="./css/top.css?v=6" rel="stylesheet" type="text/css" />
+    <link href="./css/top.css?v=16" rel="stylesheet" type="text/css" />
     <link rel="icon" href="images/favicon.ico" />
     <link rel="apple-touch-icon" href="images/icons/icon.png" />
     <script src="./js/navigation.js" defer></script>
-    <script src="./js/heading-fit.js" defer></script>
+    <script src="./js/top.js" defer></script>
   </head>
 
   <body>
@@ -50,17 +50,20 @@
       </nav>
     </header>
     <main>
-      <h1>C.2.B project へようこそ！</h1>
+      <h1>
+        <span class="h1-subtitle">ニコニコ系総合創作サークル</span>
+        C.2.B project
+      </h1>
+      <nav class="home-page-links" aria-label="ページ一覧">
+        <ul>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="work.html">WORKS</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
       <section>
-        <div>
-          <img
-            src="images/top/c2b2025.webp"
-            alt="トップ画像"
-            width="100%"
-            height="auto"
-          />
-        </div>
-        <h2>C.2.B projectについて</h2>
+        <h2>C.2.B project へようこそ</h2>
         <p>
           こんにちは、<b>ニコニコ系総合創作サークル C.2.B project</b> (通称しつび、C2B) です！
           イラスト、DTM、コスプレ、小説、踊ってみた歌ってみた、ゲーム開発など、ゆるーく創造的オタク活動してます。<br />
@@ -86,9 +89,9 @@
       </section>
       <div class="two-columns">
         <section id="news" class="essay">
-          <h1>News</h1>
+          <h2>News</h2>
           <article>
-            <h2>2026年度新歓情報！</h2>
+            <h3>2026年度新歓情報！</h3>
             <p>
               2026年度新歓講座を開催します！<br />
               全ての講座でオンライン配信いたします。<br />
@@ -96,7 +99,7 @@
             </p>
           </article>
           <article>
-            <h2>2026年度NF情報！</h2>
+            <h3>2026年度NF情報！</h3>
             <p>
               2026年度NF情報をお届けします！<br />
               今年はMMDライブや脱出ゲーム、参加型スクリーンアート、踊ってみたなど盛りだくさんです！<br />
@@ -104,14 +107,14 @@
             </p>
           </article>
           <article>
-            <h2>室戸みあ UTAU音声ライブラリ誕生！</h2>
+            <h3>室戸みあ UTAU音声ライブラリ誕生！</h3>
             <p>
               室戸みあのUTAU音声ライブラリが完成しました！
               <a href="muroto-mia.html">詳細はこちら</a>
             </p>
           </article>
           <article>
-            <h2>会員募集中！<br /></h2>
+            <h3>会員募集中！<br /></h3>
             <p style="margin-bottom: 50px">
               2026年度会員募集中です！<br />
               詳細は
@@ -160,7 +163,7 @@
 
       </div>
     </main>
-    <div class="muroto-mia-bottom">
+    <div class="muroto-mia-bottom" hidden>
       <a href="./muroto-mia.html">
         <img src="./images/murotomia/muroto_mia_bottom.webp" alt="室戸みあの画像" />
       </a>

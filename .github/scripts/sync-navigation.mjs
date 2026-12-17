@@ -18,21 +18,16 @@ const links = [
   ["faq.html", "FAQ"],
   ["contact.html", "CONTACT"],
 ];
-const archiveLinks = new Map([
-  ["nf/2025/compilation/index.html", [["term.html", "Terms"]]],
-]);
 
 function renderNavigation(file, indent, newline) {
   const relativeRoot = posix.relative(posix.dirname(file), ".");
   const prefix = relativeRoot ? relativeRoot + "/" : "";
-  // The compilation archive has its own Terms link between Works and FAQ.
-  const pageLinks = [...links.slice(0, 3), ...(archiveLinks.get(file) ?? []), ...links.slice(3)];
   return [
     "<!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->",
     '<nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">',
     `  <a class="nav-brand" href="${prefix}index.html"><span>C.2.B project</span></a>`,
     "  <ul>",
-    ...pageLinks.map(([href, label]) => `    <li><a href="${prefix}${href}"><span>${label}</span></a></li>`),
+    ...links.map(([href, label]) => `    <li><a href="${prefix}${href}"><span>${label}</span></a></li>`),
     "  </ul>",
     "</nav>",
   ].map((line) => indent + line).join(newline);

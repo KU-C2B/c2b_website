@@ -143,34 +143,30 @@ main {
 }
 
 h1 {
-  font-size: 30px; /* jsで設定 */
+  font-size: 30px;
   font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
   font-weight: 700;
   color: #111;
-  border-bottom: 3px solid #7aa8ff;
-  border-image: var(--heading-rainbow) 1;
-  padding: 0 10px;
 }
 
-h1:where(:not(:has(img), .h1-custom)) {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  line-height: 1.25;
-  padding-bottom: 0.2em;
-  white-space: nowrap;
+h1:where(:not(.h1-custom, :has(img))) {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  padding-bottom: 1rem;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
-h1:where(:not(:has(img), .h1-custom))::before {
-  content: "";
-  flex: 0 0 1em;
-  height: 1em;
-  background: url("../images/icons/niconico_logo_black.webp") center / contain no-repeat;
-  transform: scale(1.4);
-}
-
-h1.h1-wrap {
-  white-space: normal;
+.h1-subtitle {
+  display: block;
+  margin-block-end: 0.35rem;
+  color: #666;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: right;
+  padding-top: 1rem;
 }
 
 h1 img {
@@ -179,16 +175,14 @@ h1 img {
 }
 
 h2 {
-  font-size: 18px;
+  font-size: 30px;
   font-family: sans-serif;
-  line-height: 1.6;
+  line-height: 1;
   margin-top: 0;
-  margin-bottom: 20px;
-  text-indent: 0em;
-  background: #111;
-  padding: 0.8rem 2rem;
-  position: relative;
-  color: #f2f4f8;
+  margin-bottom: 30px;
+  padding-block-end: 0.55em;
+  color: #111;
+  background: var(--heading-rainbow) left bottom / 3.5rem 3px no-repeat;
 }
 
 /* セクション間と、同じセクション内の見出し間に余白を取る。 */
@@ -207,17 +201,6 @@ h2 {
 
 h2 a {
   font-size: 20px;
-}
-
-/* 吹き出しのようなデザイン */
-h2:before {
-  position: absolute;
-  content: "";
-  top: 100%;
-  left: 0;
-  border: none;
-  border-bottom: solid 10px transparent;
-  border-right: solid 20px #555;
 }
 
 h3 {
