@@ -18,4 +18,5 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - run: node .github/scripts/sync-navigation.mjs --check
       - run: node .github/scripts/check-links.mjs

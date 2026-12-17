@@ -11,11 +11,11 @@
       室戸みあ | ニコニコ系総合創作サークル | 京都大学 インカレサークル
     </title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
+    <link href="./css/navigation.css" rel="stylesheet" />
     <link rel="stylesheet" href="./css/muroto-mia.css" />
     <link rel="icon" href="images/favicon.ico" />
     <link rel="apple-touch-icon" href="images/icons/icon.png" />
     <script src="./js/navigation.js" defer></script>
-    <script src="./js/heading-fit.js" defer></script>
   </head>
 
   <body>
@@ -28,24 +28,23 @@
             height="239"
         />
       </div>
-      <nav
-        role="navigation"
-        aria-label="メインナビゲーション"
-        class="main-navigation"
-      >
+      <!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->
+      <nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">
         <a class="nav-brand" href="index.html"><span>C.2.B project</span></a>
         <ul>
           <li><a href="index.html"><span>TOP</span></a></li>
           <li><a href="about.html"><span>ABOUT</span></a></li>
-          <li><a href="work.html"><span>Works</span></a></li>
-          
+          <li><a href="work.html"><span>WORKS</span></a></li>
           <li><a href="faq.html"><span>FAQ</span></a></li>
-          <li><a href="contact.html"><span>Contact</span></a></li>
+          <li><a href="contact.html"><span>CONTACT</span></a></li>
         </ul>
       </nav>
     </header>
     <main>
-      <h1>室戸みあ</h1>
+      <h1>
+        <span class="h1-subtitle">Charactor</span>
+        室戸みあ
+      </h1>
       <section>
         <div>
           <img
@@ -192,9 +191,26 @@
         <img src="./images/murotomia/muroto_mia_bottom.webp" alt="" />
       </a>
     </div>
-    <footer>
-      <div class="copyright" id="copyright"></div>
+    <footer class="site-footer">
+      <div class="site-footer-content">
+        <a href="index.html"><img src="images/icons/c2b_logo_black.webp" alt="C.2.B project" loading="lazy" /></a>
+        <nav aria-label="フッターナビゲーション">
+          <ul>
+            <li><a href="index.html">TOP</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="work.html">WORKS</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer-meta">
+        <small>@C.2.B project</small>
+        <div class="site-footer-social">
+          <a href="https://www.nicovideo.jp/user/57936866/mylist/55857234"><img src="images/icons/niconico_logo_black.webp" alt="ニコニコ動画" width="24" height="24" loading="lazy" /></a>
+          <a href="https://twitter.com/C2Bproject"><img src="images/icons/x_logo_black.webp" alt="X" width="24" height="24" loading="lazy" /></a>
+        </div>
+      </div>
     </footer>
-    <script src="./js/copyright.js"></script>
   </body>
 </html>

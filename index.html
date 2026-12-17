@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -11,31 +11,35 @@
       C.2.B project | ニコニコ系総合創作サークル | 京都大学 インカレサークル
     </title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
-    <link href="./css/top.css?v=6" rel="stylesheet" type="text/css" />
+    <link href="./css/navigation.css" rel="stylesheet" />
+    <link href="./css/top.css?v=16" rel="stylesheet" type="text/css" />
     <link rel="icon" href="images/favicon.ico" />
     <link rel="apple-touch-icon" href="images/icons/icon.png" />
     <script src="./js/navigation.js" defer></script>
-    <script src="./js/heading-fit.js" defer></script>
+    <script src="./js/top.js" defer></script>
   </head>
 
   <body>
     <header class="has-header-image" role="banner">
       <div class="logo">
-        <img
-          src="images/top/header_2026.webp"
-          alt="C.2.B project"
-          width="900"
-          height="239"
-        />
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcset="images/top/header_2026_mini.webp"
+            width="1024"
+            height="341"
+          />
+          <img
+            src="images/top/header_2026.webp"
+            alt="C.2.B project"
+            width="900"
+            height="239"
+          />
+        </picture>
       </div>
-      <nav
-        role="navigation"
-        aria-label="メインナビゲーション"
-        class="main-navigation"
-      >
-        <a class="nav-brand" href="index.html">
-          <span>C.2.B project</span>
-        </a>
+      <!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->
+      <nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">
+        <a class="nav-brand" href="index.html"><span>C.2.B project</span></a>
         <ul>
           <li><a href="index.html"><span>TOP</span></a></li>
           <li><a href="about.html"><span>ABOUT</span></a></li>
@@ -46,17 +50,20 @@
       </nav>
     </header>
     <main>
-      <h1>C.2.B project へようこそ！</h1>
+      <h1>
+        <span class="h1-subtitle">ニコニコ系総合創作サークル</span>
+        C.2.B project
+      </h1>
+      <nav class="home-page-links" aria-label="ページ一覧">
+        <ul>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="work.html">WORKS</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
       <section>
-        <div>
-          <img
-            src="images/top/c2b2025.webp"
-            alt="トップ画像"
-            width="100%"
-            height="auto"
-          />
-        </div>
-        <h2>C.2.B projectについて</h2>
+        <h2>C.2.B project へようこそ</h2>
         <p>
           こんにちは、<b>ニコニコ系総合創作サークル C.2.B project</b> (通称しつび、C2B) です！
           イラスト、DTM、コスプレ、小説、踊ってみた歌ってみた、ゲーム開発など、ゆるーく創造的オタク活動してます。<br />
@@ -82,9 +89,9 @@
       </section>
       <div class="two-columns">
         <section id="news" class="essay">
-          <h1>News</h1>
+          <h2>News</h2>
           <article>
-            <h2>2026年度新歓情報！</h2>
+            <h3>2026年度新歓情報！</h3>
             <p>
               2026年度新歓講座を開催します！<br />
               全ての講座でオンライン配信いたします。<br />
@@ -92,7 +99,7 @@
             </p>
           </article>
           <article>
-            <h2>2026年度NF情報！</h2>
+            <h3>2026年度NF情報！</h3>
             <p>
               2026年度NF情報をお届けします！<br />
               今年はMMDライブや脱出ゲーム、参加型スクリーンアート、踊ってみたなど盛りだくさんです！<br />
@@ -100,14 +107,14 @@
             </p>
           </article>
           <article>
-            <h2>室戸みあ UTAU音声ライブラリ誕生！</h2>
+            <h3>室戸みあ UTAU音声ライブラリ誕生！</h3>
             <p>
               室戸みあのUTAU音声ライブラリが完成しました！
               <a href="muroto-mia.html">詳細はこちら</a>
             </p>
           </article>
           <article>
-            <h2>会員募集中！<br /></h2>
+            <h3>会員募集中！<br /></h3>
             <p style="margin-bottom: 50px">
               2026年度会員募集中です！<br />
               詳細は
@@ -156,14 +163,31 @@
 
       </div>
     </main>
-    <div class="muroto-mia-bottom">
+    <div class="muroto-mia-bottom" hidden>
       <a href="./muroto-mia.html">
         <img src="./images/murotomia/muroto_mia_bottom.webp" alt="室戸みあの画像" />
       </a>
     </div>
-    <footer>
-      <div class="copyright" id="copyright"></div>
+    <footer class="site-footer">
+      <div class="site-footer-content">
+        <a href="index.html"><img src="images/icons/c2b_logo_black.webp" alt="C.2.B project" loading="lazy" /></a>
+        <nav aria-label="フッターナビゲーション">
+          <ul>
+            <li><a href="index.html">TOP</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="work.html">WORKS</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer-meta">
+        <small>@C.2.B project</small>
+        <div class="site-footer-social">
+          <a href="https://www.nicovideo.jp/user/57936866/mylist/55857234"><img src="images/icons/niconico_logo_black.webp" alt="ニコニコ動画" width="24" height="24" loading="lazy" /></a>
+          <a href="https://twitter.com/C2Bproject"><img src="images/icons/x_logo_black.webp" alt="X" width="24" height="24" loading="lazy" /></a>
+        </div>
+      </div>
     </footer>
-    <script src="./js/copyright.js"></script>
   </body>
 </html>

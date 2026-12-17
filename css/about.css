@@ -91,9 +91,14 @@
 }
 
 .activity-table thead th {
+  text-align: center;
   background: #4aa;
   color: #fff;
   border-bottom: 0;
+}
+
+.activity-table thead th + th {
+  border-inline-start: 1px solid rgb(255 255 255 / 65%);
 }
 
 .activity-table thead td {

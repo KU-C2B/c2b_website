@@ -1,0 +1,4 @@
+/* Keep the decoration above the section background. */
+.content-live {
+  isolation: isolate;
+}

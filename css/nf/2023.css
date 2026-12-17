@@ -19,8 +19,8 @@ h2 {
 }
 
 .social img {
-  height: 100%;
-  width: auto;
+  width: min(50px, 8vw);
+  height: auto;
   aspect-ratio: 1 / 1;
   margin-left: 15px;
 }

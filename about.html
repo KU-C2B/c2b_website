@@ -11,6 +11,7 @@
       C.2.B projectについて | ニコニコ系総合創作サークル C.2.B project
     </title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
+    <link href="./css/navigation.css" rel="stylesheet" />
     <link
       href="./css/about.css?v=8"
       rel="stylesheet"
@@ -19,19 +20,13 @@
     <link rel="icon" href="images/favicon.ico" />
     <link rel="apple-touch-icon" href="images/icons/icon.png" />
     <script src="./js/navigation.js" defer></script>
-    <script src="./js/heading-fit.js" defer></script>
   </head>
 
   <body>
     <header role="banner">
-      <nav
-        role="navigation"
-        aria-label="メインナビゲーション"
-        class="main-navigation"
-      >
-        <a class="nav-brand" href="index.html">
-          <span>C.2.B project</span>
-        </a>
+      <!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->
+      <nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">
+        <a class="nav-brand" href="index.html"><span>C.2.B project</span></a>
         <ul>
           <li><a href="index.html"><span>TOP</span></a></li>
           <li><a href="about.html"><span>ABOUT</span></a></li>
@@ -43,13 +38,16 @@
     </header>
     <main>
       <section id="aboutus" class="essay">
-        <h1>C.2.B project とは</h1>
+        <h1>
+          <span class="h1-subtitle">C.2.B projectについて</span>
+          ABOUT
+        </h1>
         <nav class="page-toc" aria-label="このページの目次">
           <ul>
-            <li><a href="#whats_c2b">C.2.Bとは<span aria-hidden="true">↓</span></a></li>
-            <li><a href="#style_c2b">普段の活動<span aria-hidden="true">↓</span></a></li>
-            <li><a href="#bosyu_c2b">見学・入会<span aria-hidden="true">↓</span></a></li>
-            <li><a href="#daihyo">本年度代表陣<span aria-hidden="true">↓</span></a></li>
+            <li><a href="#whats_c2b">C.2.Bとは<img src="./images/icons/double_arrow_down.svg" alt="" width="12" height="12" /></a></li>
+            <li><a href="#style_c2b">普段の活動<img src="./images/icons/double_arrow_down.svg" alt="" width="12" height="12" /></a></li>
+            <li><a href="#bosyu_c2b">見学・入会<img src="./images/icons/double_arrow_down.svg" alt="" width="12" height="12" /></a></li>
+            <li><a href="#daihyo">本年度代表陣<img src="./images/icons/double_arrow_down.svg" alt="" width="12" height="12" /></a></li>
           </ul>
         </nav>
         <article>
@@ -198,19 +196,14 @@
 
         <article>
           <h2 id="bosyu_c2b">見学・入会について</h2>
-          <p>
-            <strong>C.2.B project </strong>は年間通して見学・入会を受け付けております。他大生や上回生・院生も大歓迎です。<br />
-            （例会参加は必須ではありませんが、来ていただけると非常に嬉しいです）
-          </p>
-          <p>
-            メンバーは全員ハンドルネームで活動しています。入会時の登録に必要なので、ハンドルネームがない方はぜひ決めておいてください。
-          </p>
-          <p>
-            Discordで連絡等を行っているため、インターネット環境が必要です。
-          <p>
-            入会方法については<a href="./sinkan/2026/index.html">新歓情報</a>を、
-            そのほかのことについては<a href="faq.html">よくある質問</a>を参照してください。
-          </p>
+            <strong>C.2.B project </strong>は年間通して見学・入会を受け付けております。他大生や上回生・院生も大歓迎です。
+            <br /><br />
+            メンバーは全員ハンドルネームで活動しています。入会の際に必要なので、ハンドルネームがない方はぜひ決めておいてください！
+            <br />
+            また、Discordで連絡等を行っているため、インターネット環境が必要です。
+            <br /><br />
+            見学・入会希望、またはご質問等ございましたら、<a href="./contact.html">Contact</a>からご連絡をお願いいたします。
+            <a href="faq.html">よくある質問</a>も合わせてご利用ください。
         </article>
 
         <article>
@@ -700,21 +693,27 @@
         <img src="./images/murotomia/muroto_mia_bottom.webp" alt="" />
       </a>
     </div>
-    <footer>
-      <div class="copyright" id="copyright"></div>
+    <footer class="site-footer">
+      <div class="site-footer-content">
+        <a href="index.html"><img src="images/icons/c2b_logo_black.webp" alt="C.2.B project" loading="lazy" /></a>
+        <nav aria-label="フッターナビゲーション">
+          <ul>
+            <li><a href="index.html">TOP</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="work.html">WORKS</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer-meta">
+        <small>@C.2.B project</small>
+        <div class="site-footer-social">
+          <a href="https://www.nicovideo.jp/user/57936866/mylist/55857234"><img src="images/icons/niconico_logo_black.webp" alt="ニコニコ動画" width="24" height="24" loading="lazy" /></a>
+          <a href="https://twitter.com/C2Bproject"><img src="images/icons/x_logo_black.webp" alt="X" width="24" height="24" loading="lazy" /></a>
+        </div>
+      </div>
     </footer>
-    <script src="./js/copyright.js"></script>
+    <script src="./js/about.js"></script>
   </body>
 </html>
-
-<script>
-  let nendoElm = document.getElementById("nendo");
-  let annivElm = document.getElementById("anniv");
-  let today = new Date();
-  let nendo = today.getFullYear();
-  if (today.getMonth() <= 3) {
-    nendo--;
-  }
-  nendoElm.textContent = nendo;
-  annivElm.textContent = nendo - 2008;
-</script>
