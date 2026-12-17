@@ -11,6 +11,7 @@
       C.2.B projectについて | ニコニコ系総合創作サークル C.2.B project
     </title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
+    <link href="./css/navigation.css" rel="stylesheet" />
     <link
       href="./css/about.css?v=8"
       rel="stylesheet"
@@ -24,14 +25,9 @@
 
   <body>
     <header role="banner">
-      <nav
-        role="navigation"
-        aria-label="メインナビゲーション"
-        class="main-navigation"
-      >
-        <a class="nav-brand" href="index.html">
-          <span>C.2.B project</span>
-        </a>
+      <!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->
+      <nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">
+        <a class="nav-brand" href="index.html"><span>C.2.B project</span></a>
         <ul>
           <li><a href="index.html"><span>TOP</span></a></li>
           <li><a href="about.html"><span>ABOUT</span></a></li>
@@ -704,17 +700,6 @@
       <div class="copyright" id="copyright"></div>
     </footer>
     <script src="./js/copyright.js"></script>
+    <script src="./js/about.js"></script>
   </body>
 </html>
-
-<script>
-  let nendoElm = document.getElementById("nendo");
-  let annivElm = document.getElementById("anniv");
-  let today = new Date();
-  let nendo = today.getFullYear();
-  if (today.getMonth() <= 3) {
-    nendo--;
-  }
-  nendoElm.textContent = nendo;
-  annivElm.textContent = nendo - 2008;
-</script>

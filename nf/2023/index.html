@@ -15,6 +15,7 @@
       rel="stylesheet"
       type="text/css"
     />
+    <link href="../../css/navigation.css" rel="stylesheet" />
     <link href="../../css/nf/2023.css" rel="stylesheet" type="text/css" />
     <link href="../../css/slider.css" rel="stylesheet" type="text/css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,19 +67,15 @@
             height="50"
         /></a>
       </div>
-      <nav
-        role="navigation"
-        aria-label="メインナビゲーション"
-        class="main-navigation"
-      >
+      <!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->
+      <nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">
         <a class="nav-brand" href="../../index.html"><span>C.2.B project</span></a>
         <ul>
           <li><a href="../../index.html"><span>TOP</span></a></li>
           <li><a href="../../about.html"><span>ABOUT</span></a></li>
-          <li><a href="../../work.html"><span>Works</span></a></li>
-          <!--<!--<li><a href="../../term.html">Terms</a></li>-->-->
+          <li><a href="../../work.html"><span>WORKS</span></a></li>
           <li><a href="../../faq.html"><span>FAQ</span></a></li>
-          <li><a href="../../contact.html"><span>Contact</span></a></li>
+          <li><a href="../../contact.html"><span>CONTACT</span></a></li>
         </ul>
       </nav>
     </header>
@@ -100,7 +97,7 @@
         10:00～16:00<br />
         京都大学 吉田南総合館北棟1階 <br />11講義室(共北11)
       </p>
-      <ul class="slider">
+      <ul class="slider" data-slides-to-show="3">
         <li>
           <img
             src="../../images/nf/2023/top.webp"
@@ -242,6 +239,6 @@
     ></script>
     <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
     <!--自作のJS-->
-    <script src="../../js/nf/2023/nf2023.js"></script>
+    <script src="../../js/nf/slider.js"></script>
   </body>
 </html>

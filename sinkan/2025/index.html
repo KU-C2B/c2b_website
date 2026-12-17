@@ -7,6 +7,7 @@
     />
     <title>新歓情報 | C.2.B project | ニコニコ系総合創作サークル</title>
     <link href="../../css/default.css" rel="stylesheet" type="text/css" />
+    <link href="../../css/navigation.css" rel="stylesheet" />
     <link href="../../css/sinkan/2025.css" rel="stylesheet" type="text/css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,19 +38,15 @@
             height="auto"
         /></a>
       </div>
-      <nav
-        role="navigation"
-        aria-label="メインナビゲーション"
-        class="main-navigation"
-      >
+      <!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->
+      <nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">
         <a class="nav-brand" href="../../index.html"><span>C.2.B project</span></a>
         <ul>
           <li><a href="../../index.html"><span>TOP</span></a></li>
           <li><a href="../../about.html"><span>ABOUT</span></a></li>
-          <li><a href="../../work.html"><span>Works</span></a></li>
-          <!--<li><a href="../../term.html">Terms</a></li>-->
+          <li><a href="../../work.html"><span>WORKS</span></a></li>
           <li><a href="../../faq.html"><span>FAQ</span></a></li>
-          <li><a href="../../contact.html"><span>Contact</span></a></li>
+          <li><a href="../../contact.html"><span>CONTACT</span></a></li>
         </ul>
       </nav>
     </header>
@@ -168,168 +165,60 @@
       <div class="copyright" id="copyright"></div>
     </footer>
     <script src="../../js/copyright.js"></script>
-    <script>
-      // 新歓情報を作成する
-      // 新歓講座のクラス
-      class Course {
-        constructor(
-          startDate,
-          title,
-          person,
-          description,
-          { showPerson = true, online = true } = {}
-        ) {
-          this.date = startDate;
-          this.title = title;
-          this.person = person;
-          this.description = description;
-          this.showPerson = showPerson;
-          this.online = online;
+    <script type="application/json" id="course-data">
+      [
+        {
+          "start": "2025-04-11T19:00",
+          "title": "おえかきのはじめかた",
+          "presenter": "小汚いエアコンの生け捕り",
+          "description": "いつ始めたって良い 今こそ全人類おえかきを始めよう"
+        },
+        {
+          "start": "2025-04-14T19:00",
+          "title": "ボカロ曲を1から作って公開するまで実演してみた！",
+          "presenter": "ダ王P(やっくー)",
+          "description": "ボカロ曲を作るのは意外と簡単！？曲作り・動画作り・そして全世界に公開するまでを実演します！"
+        },
+        {
+          "start": "2025-04-18T19:00",
+          "title": "コスプレのすゝめ",
+          "presenter": "あんこ・おはし・ふれい",
+          "description": "大学での新たな趣味としてコスプレを始めてみませんか？コスプレの魅力や始めるにあたって気をつけたほうがいいことなどを全力でお伝えします。これからコスプレを始めるか迷っている人にこそ是非来ていただきたいです！！！"
+        },
+        {
+          "start": "2025-04-21T19:00",
+          "title": "対面新歓",
+          "presenter": "しつび",
+          "description": "創作活動やインターネット文化について、みんなで語り合う会です。ご飯奢りもあります！",
+          "showPresenter": false,
+          "online": false
+        },
+        {
+          "start": "2025-04-28T19:00",
+          "title": "小説のはじめの一歩",
+          "presenter": "ミラン",
+          "description": "ここC.2.Bには小説を書いている会員も沢山います！彼ら彼女らが普段何を意識して作品を書き上げているのか、1月に行われた座談会から紐解きます。小説を書いた経験がないという方も大歓迎です！皆さんの意見もぜひお聞かせください！"
+        },
+        {
+          "start": "2025-05-02T19:00",
+          "title": "動画編集ゆっくりはじめていってね!!!",
+          "presenter": "mitarou",
+          "description": "ゆっくり動画・ソフトウェアトーク（ボイロ）動画の制作に適したソフトである、ゆっくりムービーメーカー4の使い方を中心に、動画制作の流れを解説します。"
+        },
+        {
+          "start": "2025-05-09T19:00",
+          "title": "MikuMikuDance(MMD)の使い方",
+          "presenter": "炭素",
+          "description": "MMDは3Dモデルを動かして映像や静止画を作れるソフトです。MMDを知らない、全く触ったことがない人でも簡単な映像作品を作れるくらいまでの導入をする予定です。そこまできなかったらごめん。"
+        },
+        {
+          "start": "2025-05-12T19:00",
+          "title": "今すぐにゲーム実況してみよう！",
+          "presenter": "やっくー",
+          "description": "ゲーム実況は興味あるけど、めんどくさそうでやってない！？そんなあなたが今すぐにでもゲーム実況できるような導入をする予定です！"
         }
-
-        get startDateDisplay() {
-          // 日付を表示用に整形
-          const year = this.date.getFullYear();
-          const month = this.date.getMonth() + 1;
-          const day = this.date.getDate();
-          const week = ["日", "月", "火", "水", "木", "金", "土"][
-            this.date.getDay()
-          ];
-          const hour = this.date.getHours();
-          const minute = this.date.getMinutes();
-          let display = `${year}/${month}/${day} (${week}曜日) ${hour}:${
-            minute < 10 ? "0" : ""
-          }${minute}～`;
-          if (this.date < new Date()) {
-            display += " (終了)";
-          }
-          return display;
-        }
-
-        get titleDisplay() {
-          return `${this.title}${this.online ? "" : "*"}`;
-        }
-      }
-
-      // ここに新歓講座の情報を入力
-      const courses = [
-        new Course(
-          new Date(2025, 3, 11, 19, 0),
-          "おえかきのはじめかた",
-          "小汚いエアコンの生け捕り",
-          "いつ始めたって良い 今こそ全人類おえかきを始めよう",
-          { showPerson: true }
-        ),
-        new Course(
-          new Date(2025, 3, 14, 19, 0),
-          "ボカロ曲を1から作って公開するまで実演してみた！",
-          "ダ王P(やっくー)",
-          "ボカロ曲を作るのは意外と簡単！？曲作り・動画作り・そして全世界に公開するまでを実演します！",
-          { showPerson: true }
-        ),
-        new Course(
-          new Date(2025, 3, 18, 19, 0),
-          "コスプレのすゝめ",
-          "あんこ・おはし・ふれい",
-          "大学での新たな趣味としてコスプレを始めてみませんか？コスプレの魅力や始めるにあたって気をつけたほうがいいことなどを全力でお伝えします。これからコスプレを始めるか迷っている人にこそ是非来ていただきたいです！！！",
-          { showPerson: true }
-        ),
-        new Course(
-          new Date(2025, 3, 21, 19, 0),
-          "対面新歓",
-          "しつび",
-          "創作活動やインターネット文化について、みんなで語り合う会です。ご飯奢りもあります！",
-          { showPerson: false, online: false }
-        ),
-        new Course(
-          new Date(2025, 3, 28, 19, 0),
-          "小説のはじめの一歩",
-          "ミラン",
-          "ここC.2.Bには小説を書いている会員も沢山います！彼ら彼女らが普段何を意識して作品を書き上げているのか、1月に行われた座談会から紐解きます。小説を書いた経験がないという方も大歓迎です！皆さんの意見もぜひお聞かせください！",
-          { showPerson: true }
-        ),
-        new Course(
-          new Date(2025, 4, 2, 19, 0),
-          "動画編集ゆっくりはじめていってね!!!",
-          "mitarou",
-          "ゆっくり動画・ソフトウェアトーク（ボイロ）動画の制作に適したソフトである、ゆっくりムービーメーカー4の使い方を中心に、動画制作の流れを解説します。",
-          { showPerson: true }
-        ),
-        new Course(
-          new Date(2025, 4, 9, 19, 0),
-          "MikuMikuDance(MMD)の使い方",
-          "炭素",
-          "MMDは3Dモデルを動かして映像や静止画を作れるソフトです。MMDを知らない、全く触ったことがない人でも簡単な映像作品を作れるくらいまでの導入をする予定です。そこまできなかったらごめん。",
-          { showPerson: true }
-        ),
-        new Course(
-          new Date(2025, 4, 12, 19, 0),
-          "今すぐにゲーム実況してみよう！",
-          "やっくー",
-          "ゲーム実況は興味あるけど、めんどくさそうでやってない！？そんなあなたが今すぐにでもゲーム実況できるような導入をする予定です！",
-          { showPerson: true }
-        ),
-      ];
-
-      // 新歓講座の情報を追加
-      const section_courses = document.getElementById("courses");
-
-      const themeColors = {
-        おえかき: "#ec6ca7",
-        ボカロ: "#b28ae0",
-        コスプレ: "#5c84eb",
-        小説: "#f3a432",
-        動画編集: "#aa91e4",
-        MMD: "#36b3a8",
-        ゲーム実況: "#ea4a44",
-      };
-
-      function getThemeColor(title) {
-        if (title.includes("おえかき")) return themeColors["おえかき"];
-        if (title.includes("ボカロ")) return themeColors["ボカロ"];
-        if (title.includes("コスプレ")) return themeColors["コスプレ"];
-        if (title.includes("小説")) return themeColors["小説"];
-        if (title.includes("動画")) return themeColors["動画編集"];
-        if (title.includes("MikuMikuDance") || title.includes("MMD"))
-          return themeColors["MMD"];
-        if (title.includes("ゲーム実況")) return themeColors["ゲーム実況"];
-        return "#ccc";
-      }
-
-      courses.forEach((course) => {
-        const div = document.createElement("div");
-        div.style.borderTopColor = getThemeColor(course.title);
-
-        const course_date = document.createElement("div");
-        course_date.classList.add("course_date");
-        course_date.innerHTML = `<i class="far fa-calendar-alt"></i> ${course.startDateDisplay}`;
-        div.appendChild(course_date);
-
-        const course_title = document.createElement("div");
-        course_title.classList.add("course_title");
-        course_title.textContent = course.titleDisplay;
-        div.appendChild(course_title);
-
-        const course_description = document.createElement("div");
-        course_description.classList.add("course_description");
-        if (course.showPerson) {
-          const span = document.createElement("span");
-          span.innerHTML = `<i class="fas fa-user"></i> 担当: ${course.person}`;
-          course_description.appendChild(span);
-        }
-        const p = document.createElement("p");
-        p.textContent = course.description;
-        course_description.appendChild(p);
-        if (!course.online) {
-          const offline = document.createElement("p");
-          offline.classList.add("offline");
-          offline.textContent = "*オンライン配信はありません。";
-          course_description.appendChild(offline);
-        }
-
-        div.appendChild(course_description);
-        section_courses.appendChild(div);
-      });
+      ]
     </script>
+    <script src="../../js/sinkan/courses.js"></script>
   </body>
 </html>

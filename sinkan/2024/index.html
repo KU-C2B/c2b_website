@@ -7,6 +7,7 @@
     />
     <title>新歓情報 | C.2.B project | ニコニコ系総合創作サークル</title>
     <link href="../../css/default.css" rel="stylesheet" type="text/css" />
+    <link href="../../css/navigation.css" rel="stylesheet" />
     <link href="../../css/sinkan/2024.css" rel="stylesheet" type="text/css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,19 +33,15 @@
             height="auto"
         /></a>
       </div>
-      <nav
-        role="navigation"
-        aria-label="メインナビゲーション"
-        class="main-navigation"
-      >
+      <!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->
+      <nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">
         <a class="nav-brand" href="../../index.html"><span>C.2.B project</span></a>
         <ul>
           <li><a href="../../index.html"><span>TOP</span></a></li>
           <li><a href="../../about.html"><span>ABOUT</span></a></li>
-          <li><a href="../../work.html"><span>Works</span></a></li>
-          <!--<li><a href="../../term.html">Terms</a></li>-->
+          <li><a href="../../work.html"><span>WORKS</span></a></li>
           <li><a href="../../faq.html"><span>FAQ</span></a></li>
-          <li><a href="../../contact.html"><span>Contact</span></a></li>
+          <li><a href="../../contact.html"><span>CONTACT</span></a></li>
         </ul>
       </nav>
     </header>
@@ -110,7 +107,7 @@
         </p>
 
         <!-- ここに、新歓講座の情報が追記される -->
-        <div id="courses" class="courses"></div>
+        <div id="courses" class="courses" data-layout="classic"></div>
 
         <!-- 注意書き -->
         <p>＊...これのついた講座はオンライン配信がありません。</p>
@@ -150,121 +147,53 @@
       <div class="copyright" id="copyright"></div>
     </footer>
     <script src="../../js/copyright.js"></script>
-    <script type="text/javascript">
-      // 新歓情報を作成する
-      // 新歓講座のクラス
-      class Course {
-        constructor(
-          startDate,
-          title,
-          person,
-          description,
-          { showPerson = true, online = true } = {}
-        ) {
-          this.date = startDate;
-          this.title = title;
-          this.person = person;
-          this.description = description;
-          this.showPerson = showPerson;
-          this.online = online;
+    <script type="application/json" id="course-data">
+      [
+        {
+          "start": "2024-04-08T19:00",
+          "title": "初心者向けイラスト講座",
+          "presenter": "ぱな",
+          "description": "イラストを描いてみたいけど何から始めたらいいか分からないという人のための初歩的な内容をまとめた講座にしようと思います。（私自身イラスト上級者ではないので）",
+          "showPresenter": false
+        },
+        {
+          "start": "2024-04-12T19:00",
+          "title": "好きなシーンを書こう！",
+          "presenter": "カネコマサヨシ",
+          "description": "好きな作品（小説でないものが好ましい）の好きなシーンやその二次創作、妄想等を文字にする企画を提案します。超短編で結構です。",
+          "showPresenter": false
+        },
+        {
+          "start": "2024-04-19T20:00",
+          "title": "ラクに始めるボカロ制作入門",
+          "presenter": "あんぱん総理大臣",
+          "description": "ボカロ始めたいけどよくわからない、お金を無駄にかけたくないという方のためにボカロを制作するのに必要なものや役立つもの、するべきことを一通り紹介します。",
+          "showPresenter": false
+        },
+        {
+          "start": "2024-04-19T19:00",
+          "title": "人間を撮ろう",
+          "presenter": "カネコマサヨシ",
+          "description": "人間をどのように撮れば映えるかの講座です。全身と顔の説明をし、構図を見せながら説明します。カメラがなくてもスマホ参加でOK。",
+          "showPresenter": false,
+          "online": false
+        },
+        {
+          "start": "2024-04-22T19:00",
+          "title": "30分でわかるコスプレ講座",
+          "presenter": "てゃ",
+          "description": "始め方から披露する場所までの流れなどの主な楽しみ方を説明します。コスパフォや踊ってみたについても解説します。",
+          "showPresenter": false
+        },
+        {
+          "start": "2024-05-10T19:00",
+          "title": "初めてのゲーム制作講座",
+          "presenter": "",
+          "description": "ゲーム制作のハードルを少しでも低くするための講座です。入会後の新入生講座で開発、企画といった詳細の各論をやる予定です。",
+          "showPresenter": false
         }
-
-        get startDateDisplay() {
-          // 日付を表示用に整形
-          const year = this.date.getFullYear();
-          const month = this.date.getMonth() + 1;
-          const day = this.date.getDate();
-          const week = ["日", "月", "火", "水", "木", "金", "土"][
-            this.date.getDay()
-          ];
-          const hour = this.date.getHours();
-          const minute = this.date.getMinutes();
-          let display = `${year}/${month}/${day} (${week}曜日) ${hour}:${
-            minute < 10 ? "0" : ""
-          }${minute}～`;
-          if (this.date < new Date()) {
-            display += " (終了)";
-          }
-          return display;
-        }
-
-        get titleDisplay() {
-          return `${this.title}${this.online ? "" : "*"}`;
-        }
-      }
-
-      // ここに新歓講座の情報を入力
-      const courses = [
-        new Course(
-          new Date(2024, 3, 8, 19, 0),
-          "初心者向けイラスト講座",
-          "ぱな",
-          "イラストを描いてみたいけど何から始めたらいいか分からないという人のための初歩的な内容をまとめた講座にしようと思います。（私自身イラスト上級者ではないので）",
-          { showPerson: false }
-        ),
-        new Course(
-          new Date(2024, 3, 12, 19, 0),
-          "好きなシーンを書こう！",
-          "カネコマサヨシ",
-          "好きな作品（小説でないものが好ましい）の好きなシーンやその二次創作、妄想等を文字にする企画を提案します。超短編で結構です。",
-          { showPerson: false }
-        ),
-        new Course(
-          new Date(2024, 3, 19, 20, 0),
-          "ラクに始めるボカロ制作入門",
-          "あんぱん総理大臣",
-          "ボカロ始めたいけどよくわからない、お金を無駄にかけたくないという方のためにボカロを制作するのに必要なものや役立つもの、するべきことを一通り紹介します。",
-          { showPerson: false }
-        ),
-        new Course(
-          new Date(2024, 3, 19, 19, 0),
-          "人間を撮ろう",
-          "カネコマサヨシ",
-          "人間をどのように撮れば映えるかの講座です。全身と顔の説明をし、構図を見せながら説明します。カメラがなくてもスマホ参加でOK。",
-          { online: false, showPerson: false }
-        ),
-        new Course(
-          new Date(2024, 3, 22, 19, 0),
-          "30分でわかるコスプレ講座",
-          "てゃ",
-          "始め方から披露する場所までの流れなどの主な楽しみ方を説明します。コスパフォや踊ってみたについても解説します。",
-          { showPerson: false }
-        ),
-        new Course(
-          new Date(2024, 4, 10, 19, 0),
-          "初めてのゲーム制作講座",
-          "",
-          "ゲーム制作のハードルを少しでも低くするための講座です。入会後の新入生講座で開発、企画といった詳細の各論をやる予定です。",
-          { showPerson: false }
-        ),
-      ];
-
-      // 新歓講座の情報を追加
-      const section_courses = document.getElementById("courses");
-
-      courses.forEach((course) => {
-        const div = document.createElement("div");
-        const course_date = document.createElement("div");
-        course_date.classList.add("course_date");
-        course_date.textContent = course.startDateDisplay;
-        div.appendChild(course_date);
-        const course_title = document.createElement("div");
-        course_title.classList.add("course_title");
-        course_title.textContent = course.titleDisplay;
-        div.appendChild(course_title);
-        const course_description = document.createElement("div");
-        course_description.classList.add("course_description");
-        if (course.showPerson) {
-          const span = document.createElement("span");
-          span.textContent = `担当:${course.person}`;
-          course_description.appendChild(span);
-        }
-        const p = document.createElement("p");
-        p.textContent = course.description;
-        course_description.appendChild(p);
-        div.appendChild(course_description);
-        section_courses.appendChild(div);
-      });
+      ]
     </script>
+    <script src="../../js/sinkan/courses.js"></script>
   </body>
 </html>

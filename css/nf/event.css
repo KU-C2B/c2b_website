@@ -30,7 +30,7 @@ img {
   overflow: hidden;
 }
 
-/* nf2025 css */
+/* NF event styles */
 :root {
   --header-font: "Noto Sans JP", sans-serif;
   --body-font: "Noto Sans JP", sans-serif;
@@ -433,8 +433,9 @@ h4 {
   font-size: 0.9rem;
 }
 
-/* Café Section Styling */
-.content-cafe {
+/* Café / Experience Section Styling */
+.content-cafe,
+.content-experience {
   padding: var(--section-padding);
   min-height: 100vh;
   display: flex;
