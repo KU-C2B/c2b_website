@@ -6,6 +6,19 @@
   border-bottom: 1px solid #e6e7e9;
 }
 
+/* OKLCHのLとCを揃えれば知覚的には均等になるが、それだと一部の色がくすんでしまうので補正 */
+.member-tags [data-tag="singing"] { --tag-color: oklch(68% 0.16 5); }   /* 歌い手 */
+.member-tags [data-tag="art"]     { --tag-color: oklch(64% 0.17 25); }  /* 絵描き */
+.member-tags [data-tag="trpg"]    { --tag-color: oklch(68% 0.18 70);}   /* TRPG */
+.member-tags [data-tag="writing"] { --tag-color: oklch(70% 0.20 100); } /* 物書き */
+.member-tags [data-tag="video"]   { --tag-color: oklch(65% 0.17 140); } /* 動画編集 */
+.member-tags [data-tag="dev"]     { --tag-color: oklch(68% 0.14 190); } /* 開発 */
+.member-tags [data-tag="dtm"]     { --tag-color: oklch(68% 0.14 220); } /* DTM&Vocaloid */
+.member-tags [data-tag="gamer"]   { --tag-color: oklch(65% 0.15 280); } /* ゲーマー */
+.member-tags [data-tag="cosplay"] { --tag-color: oklch(65% 0.15 310); } /* コスプレ */
+.member-tags [data-tag="dance"]   { --tag-color: oklch(68% 0.14 350); } /* 踊ってみた */
+.member-tags [data-tag="otamatone"] { --tag-color: oklch(68% 0 280); }  /* オタマトーン */
+
 .member-tags {
   grid-column: 1 / -1;
   display: flex;
@@ -19,7 +32,7 @@
   padding: 0.15em 0.65em;
   border-radius: 999px;
   background: #edf0f4;
-  background: oklch(68% 0.14 var(--tag-hue, 250));
+  background: var(--tag-color);
   color: #fff;
   font-size: 0.75rem;
   font-weight: 600;
@@ -48,19 +61,6 @@
   margin-top: 0.5rem;
 }
 
-.member-tags [data-tag="singing"] { --tag-hue: 5; }
-.member-tags [data-tag="art"] { --tag-hue: 25; }
-.member-tags [data-tag="trpg"] { --tag-hue: 70; }
-.member-tags [data-tag="writing"] { --tag-hue: 90; }
-.member-tags [data-tag="gamer"] { --tag-hue: 145; }
-.member-tags [data-tag="video"] { --tag-hue: 160; }
-.member-tags [data-tag="development"] { --tag-hue: 170; }
-.member-tags [data-tag="game-dev"] { --tag-hue: 200; }
-.member-tags [data-tag="dtm"] { --tag-hue: 220; }
-.member-tags [data-tag="vocaloid"] { --tag-hue: 250; }
-.member-tags [data-tag="otamatone"] { --tag-hue: 280; }
-.member-tags [data-tag="cosplay"] { --tag-hue: 330; }
-.member-tags [data-tag="dance"] { --tag-hue: 350; }
 
 #aboutus {
   margin-left: 0;
