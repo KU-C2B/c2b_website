@@ -9,51 +9,38 @@
 
 .Qa-Box .Qa dt,
 .Qa-Box .Qa dd {
-  display: flex;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr);
+  align-items: start;
+  column-gap: 15px;
   margin: 15px 0;
 }
 
-.Qa-Box .Qa dt p {
-  margin: 0;
-  padding-left: 15px;
-  font-weight: bold;
-  width: 100%;
-}
-
 .Qa-Box .Qa dd p {
-  margin: 0;
-  padding-left: 15px;
-  width: 100%;
+  grid-column: 2;
+  padding-inline-start: 0;
 }
 
 .Qa-Box .Qa:last-of-type {
   border-bottom: none;
 }
 
-.Qa-Box .Qa dt::before {
-  content: "Q";
+.Qa-Box .Qa :is(dt, dd)::before {
   display: flex;
   justify-content: center;
   align-items: center;
   color: #fff;
-  background: #4c75fc;
   width: 2em;
   height: 2em;
   flex-shrink: 0;
+}
+
+.Qa-Box .Qa dt::before {
+  content: "Q";
+  background: #4c75fc;
 }
 
 .Qa-Box .Qa dd::before {
   content: "A";
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #fff;
   background: #ff3d3d;
-  width: 2em;
-  height: 2em;
-  flex-shrink: 0;
-}
-
-@media screen and (max-width: 960px) {
 }
