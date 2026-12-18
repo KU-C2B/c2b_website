@@ -6,6 +6,7 @@ html:has(.main-navigation) {
   scroll-padding-block-start: calc(var(--nav-height) + 0.75rem);
 }
 
+/* ヘッダー画像を表示しないページで固定ナビの高さを確保する。 */
 header:has(> .main-navigation):not(.has-header-image) {
   padding-block: var(--nav-height) 1rem;
 }
@@ -15,8 +16,6 @@ header:has(> .main-navigation):not(.has-header-image) > :is(.logo, .logo_nf) {
 }
 
 header:has(> .main-navigation):not(.has-header-image) > .social {
-  position: static;
-  float: none;
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
@@ -34,8 +33,8 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
   --nav-glass-blur: blur(5px);
   --nav-glass-shadow: 0 2px 6px rgb(0 0 0 / 14%), inset 0 -1px 0 rgb(255 255 255 / 12%);
   --nav-foreground: #f7f7f7;
-  --nav-hover: linear-gradient(160deg, rgba(0, 0, 0, 0.17), rgba(120, 120, 120, 0.06) 70%);
-  --nav-pressed: linear-gradient(160deg, rgba(0, 0, 0, 0.23), rgba(120, 120, 120, 0.1) 70%);
+  --nav-hover: linear-gradient(160deg, rgb(0 0 0 / 0.17), rgb(120 120 120 / 0.06) 70%);
+  --nav-pressed: linear-gradient(160deg, rgb(0 0 0 / 0.23), rgb(120 120 120 / 0.1) 70%);
   --nav-pressed-shadow: inset 0 2px 5px rgb(0 0 0 / 25%), inset 0 -1px 0 rgb(255 255 255 / 10%);
   margin: 0 auto;
   background-color: var(--nav-glass-background);
@@ -84,10 +83,6 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
     --nav-count: 5;
   }
 
-  .main-navigation ul:has(> li:nth-child(6)) {
-    --nav-count: 6;
-  }
-
   .main-navigation ul li {
     --nav-index: 0;
     position: relative;
@@ -98,7 +93,6 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
   .main-navigation ul li:nth-child(3) { --nav-index: 2; }
   .main-navigation ul li:nth-child(4) { --nav-index: 3; }
   .main-navigation ul li:nth-child(5) { --nav-index: 4; }
-  .main-navigation ul li:nth-child(6) { --nav-index: 5; }
 
   .main-navigation ul li:not(:last-child) {
     border-right: 0;
@@ -130,10 +124,6 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
   }
 }
 
-.main-navigation a > span {
-  color: inherit;
-}
-
 .main-navigation :is(a, .nav-toggle)::before {
   content: "";
   position: absolute;
@@ -141,7 +131,7 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
   z-index: -1;
   border-radius: 99px;
   background: var(--nav-hover);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), inset 0 0 0 1px rgb(255 255 255 / 0.03);
   opacity: 0;
   pointer-events: none;
 }
@@ -201,8 +191,7 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
   display: flex;
   flex: 0 0 auto;
   padding-inline: 2rem;
-  color: var(--nav-foreground);
-  font-family: "Arial", sans-serif;
+  font-family: Arial, sans-serif;
   font-size: clamp(1rem, 2vw, 1.25rem);
   white-space: nowrap;
 }
@@ -240,6 +229,7 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
     box-shadow: none;
   }
 
+  /* 固定バーと開閉メニューのガラス背景は別々に描画する。 */
   .main-navigation:has(> .nav-toggle)::before {
     content: "";
     position: absolute;
@@ -266,7 +256,6 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
     background: transparent;
     color: var(--nav-foreground);
     font: inherit;
-    font-weight: 600;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -336,7 +325,7 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
     width: 3px;
     border-radius: 2px;
     background: #7aa8ff var(--heading-rainbow) no-repeat;
-    /* Enlarge the gradient so each narrow bar samples one of five stops. */
+    /* 虹色グラデーションを拡大し、項目ごとに違う色を取り出す。 */
     background-size: 20000% 100%;
     background-position: calc(10% + min(var(--nav-index, 0), 4) * 20%) center;
     clip-path: none;
@@ -346,8 +335,7 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
   .main-navigation .nav-toggle + ul a {
     justify-items: start;
     min-height: 44px;
-    padding: 0.5rem 1.25rem;
+    padding: 0.5rem 2rem;
     font-size: 16px;
-    padding-inline: 2rem;
   }
 }

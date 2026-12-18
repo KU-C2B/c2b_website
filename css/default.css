@@ -1,13 +1,13 @@
 * {
-  margin: 0px;
-  padding: 0px;
-  color: rgb(0, 1, 51);
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 html {
   --site-max-width: 1920px;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 :root {
@@ -22,7 +22,8 @@ html {
 body {
   --mia-overlay-width: min(20vw, 400px);
   max-width: var(--site-max-width);
-  margin: 0 auto 200px; /* バナー、室戸みあなどを考慮し余白を空けておく */
+  margin: 0 auto 200px;
+  color: #000133;
   font-size: 14px;
   line-height: 1.6;
   background-color: #f9f9f9;
@@ -39,7 +40,6 @@ em {
 a {
   font-size: 14px;
   color: #02c;
-  border-style: none;
   text-decoration: none;
 }
 
@@ -48,9 +48,12 @@ a:hover {
 }
 
 p {
-  text-indent: 0em;
   font-family: sans-serif;
   padding: 0.2em 1em;
+}
+
+main p + p {
+  margin-block-start: 0.35em;
 }
 
 img {
@@ -72,6 +75,79 @@ main {
   aspect-ratio: 3;
 }
 
+h1 {
+  font-size: 30px;
+  font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  color: #111;
+}
+
+h1:where(:not(.h1-custom, :has(img))) {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  padding-block: 1rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.h1-subtitle {
+  display: block;
+  margin-block-end: 0.35rem;
+  color: #666;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: right;
+}
+
+h1 img {
+  height: 10vw;
+  max-width: 100%;
+}
+
+h2 {
+  font-size: 30px;
+  font-family: sans-serif;
+  line-height: 1;
+  margin-top: 0;
+  margin-bottom: 30px;
+  padding-block-end: 0.55em;
+  color: #111;
+  background: var(--heading-rainbow) left bottom / 3.5rem 3px no-repeat;
+}
+
+/* セクション間と、同じセクション内の見出し間に余白を取る。 */
+:where(main section + section, main article + article):where(:has(> h2:first-child)),
+:where(main) h2:where(:not(:first-child)) {
+  margin-block-start: 50px;
+}
+
+:where(main) h1 {
+  margin-block-end: 1rem;
+}
+
+:where(main h1) + h2 {
+  margin-block-start: 0;
+}
+
+h2 a {
+  font-size: 20px;
+}
+
+h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #000;
+  margin-top: 1.5em;
+  margin-bottom: 1em;
+}
+
+address {
+  font-style: normal;
+}
+
+/* ページ内目次 */
 .page-toc {
   margin-block-end: 1.5rem;
 }
@@ -93,14 +169,20 @@ main {
   gap: 0.5em;
   min-height: 44px;
   padding: 0.4rem 0.5rem;
-  border: 0;
   border-radius: 999px;
-  background: transparent;
   color: #6b6b6b;
   font-size: 12px;
   font-weight: 600;
   text-align: center;
   text-decoration: none;
+}
+
+.page-toc a::after {
+  content: "";
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  background: url("../images/icons/double_arrow_down.svg") center / contain no-repeat;
 }
 
 @media (hover: hover) {
@@ -109,7 +191,6 @@ main {
     box-shadow: inset 0 1px 4px rgb(0 0 0 / 12%);
     transform: scale(0.98);
     color: #333;
-    text-decoration: none;
   }
 }
 
@@ -130,10 +211,6 @@ main {
   }
 }
 
-.page-toc a span {
-  color: inherit;
-}
-
 @media (max-width: 767px) {
   .page-toc ul {
     grid-template-columns: repeat(2, minmax(0, max-content));
@@ -142,81 +219,7 @@ main {
   }
 }
 
-h1 {
-  font-size: 30px;
-  font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
-  font-weight: 700;
-  color: #111;
-}
-
-h1:where(:not(.h1-custom, :has(img))) {
-  font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 1;
-  padding-bottom: 1rem;
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-
-.h1-subtitle {
-  display: block;
-  margin-block-end: 0.35rem;
-  color: #666;
-  font-family: "Noto Sans JP", sans-serif;
-  font-size: clamp(0.75rem, 2vw, 0.95rem);
-  font-weight: 500;
-  line-height: 1.5;
-  text-align: right;
-  padding-top: 1rem;
-}
-
-h1 img {
-  height: 10vw;
-  max-width: 100%;
-}
-
-h2 {
-  font-size: 30px;
-  font-family: sans-serif;
-  line-height: 1;
-  margin-top: 0;
-  margin-bottom: 30px;
-  padding-block-end: 0.55em;
-  color: #111;
-  background: var(--heading-rainbow) left bottom / 3.5rem 3px no-repeat;
-}
-
-/* セクション間と、同じセクション内の見出し間に余白を取る。 */
-:where(main > section + section, main article + article):where(:has(> h2:first-child)),
-:where(main) h2:where(:not(:first-child)) {
-  margin-block-start: 50px;
-}
-
-:where(main) h1 {
-  margin-block-end: 1rem;
-}
-
-:where(main h1) + h2 {
-  margin-block-start: 0;
-}
-
-h2 a {
-  font-size: 20px;
-}
-
-h3 {
-  font-size: 16px;
-  line-height: 1.4;
-  border-bottom-color: #030;
-  text-indent: 0em;
-  color: #000;
-  margin-top: 1.5em;
-  margin-bottom: 1em;
-}
-
-address {
-  font-style: normal;
-}
-
+/* 共通フッター */
 .site-footer {
   width: min(1040px, calc(100% - 2rem));
   margin: 4rem auto 0;
@@ -270,10 +273,6 @@ address {
   gap: 0.75rem;
 }
 
-body:has(.muroto-mia-bottom) {
-  margin-block-end: max(240px, calc(var(--mia-overlay-width) * 617 / 425 + 1rem));
-}
-
 .site-footer-social a:first-child img {
   width: 36px;
   height: 36px;
@@ -306,6 +305,11 @@ body:has(.muroto-mia-bottom) {
   color: #fff;
 }
 
+/* 右下の室戸みあ。スクロール末尾でフッターに重ならないよう余白を取る。 */
+body:has(.muroto-mia-bottom) {
+  margin-block-end: max(240px, calc(var(--mia-overlay-width) * 617 / 425 + 1rem));
+}
+
 .muroto-mia-bottom {
   position: fixed;
   bottom: 0;
@@ -321,22 +325,11 @@ body:has(.muroto-mia-bottom) {
   font-size: 25px;
   font-family: sans-serif;
   font-weight: bold;
-  line-height: 1.6;
   color: #ffffff;
   text-align: center;
 }
 
-/*スクロールバーを常に表示して、画面がずれるのを防ぐ*/
-html {
-  scrollbar-gutter: stable;
-}
-
 @media screen and (max-width: 560px) {
-  /*
-  画面サイズが560px以下の場合ここの記述が適用される
-  スマホ用のスタイル
-  */
-
   .sp {
     display: none;
   }
@@ -345,10 +338,6 @@ html {
     height: 100%;
     font-size: 22px;
     padding: 15px 0;
-  }
-
-  h1 {
-    margin-block-start: 0;
   }
 
   .banner {

@@ -1,3 +1,4 @@
+/* 代表陣のプロフィール */
 .member {
   display: grid;
   grid-template-columns: minmax(0, clamp(6rem, 22vw, 12rem)) minmax(0, 1fr);
@@ -6,18 +7,17 @@
   border-bottom: 1px solid #e6e7e9;
 }
 
-/* OKLCHのLとCを揃えれば知覚的には均等になるが、それだと一部の色がくすんでしまうので補正 */
-.member-tags [data-tag="singing"] { --tag-color: oklch(68% 0.16 5); }   /* 歌い手 */
-.member-tags [data-tag="art"]     { --tag-color: oklch(64% 0.17 25); }  /* 絵描き */
-.member-tags [data-tag="trpg"]    { --tag-color: oklch(68% 0.18 70);}   /* TRPG */
-.member-tags [data-tag="writing"] { --tag-color: oklch(70% 0.20 100); } /* 物書き */
-.member-tags [data-tag="video"]   { --tag-color: oklch(65% 0.17 140); } /* 動画編集 */
-.member-tags [data-tag="dev"]     { --tag-color: oklch(68% 0.14 190); } /* 開発 */
-.member-tags [data-tag="dtm"]     { --tag-color: oklch(68% 0.14 220); } /* DTM&Vocaloid */
-.member-tags [data-tag="gamer"]   { --tag-color: oklch(65% 0.15 280); } /* ゲーマー */
-.member-tags [data-tag="cosplay"] { --tag-color: oklch(65% 0.15 310); } /* コスプレ */
-.member-tags [data-tag="dance"]   { --tag-color: oklch(68% 0.14 350); } /* 踊ってみた */
-.member-tags [data-tag="otamatone"] { --tag-color: oklch(68% 0 280); }  /* オタマトーン */
+.member-tags [data-tag="singing"] { --tag-color: oklch(68% 0.16 5); }
+.member-tags [data-tag="art"]     { --tag-color: oklch(64% 0.17 25); }
+.member-tags [data-tag="trpg"]    { --tag-color: oklch(68% 0.18 70); }
+.member-tags [data-tag="writing"] { --tag-color: oklch(70% 0.20 100); }
+.member-tags [data-tag="video"]   { --tag-color: oklch(65% 0.17 140); }
+.member-tags [data-tag="dev"]     { --tag-color: oklch(68% 0.14 190); }
+.member-tags [data-tag="dtm"]     { --tag-color: oklch(68% 0.14 220); }
+.member-tags [data-tag="gamer"]   { --tag-color: oklch(65% 0.15 280); }
+.member-tags [data-tag="cosplay"] { --tag-color: oklch(65% 0.15 310); }
+.member-tags [data-tag="dance"]   { --tag-color: oklch(68% 0.14 350); }
+.member-tags [data-tag="otamatone"] { --tag-color: oklch(68% 0 280); }
 
 .member-tags {
   grid-column: 1 / -1;
@@ -31,8 +31,7 @@
 .member-tags li {
   padding: 0.15em 0.65em;
   border-radius: 999px;
-  background: #edf0f4;
-  background: var(--tag-color);
+  background: var(--tag-color, #626b75);
   color: #fff;
   font-size: 0.75rem;
   font-weight: 600;
@@ -61,10 +60,6 @@
   margin-top: 0.5rem;
 }
 
-
-#aboutus {
-  margin-left: 0;
-}
 
 .activity-table {
   width: min(100%, 48rem);
@@ -125,6 +120,7 @@
   }
 }
 
+/* 年間スケジュール。丸と縦線は各月の行の疑似要素。 */
 .schedule-timeline {
   list-style: none;
   padding-inline: clamp(0.5rem, 3vw, 1.5rem);
@@ -167,7 +163,6 @@
   width: 0.75rem;
   height: 0.75rem;
   margin-block-start: calc((1lh - 0.75rem) / 2);
-  border: 2px solid #4aa;
   border-radius: 50%;
   background: #4aa;
 }
