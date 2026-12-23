@@ -63,6 +63,8 @@ const navigation = /^([\t ]*)(?:<!-- 共通ナビゲーションは sync-navigat
 const outdated = [];
 let count = 0;
 for (const file of new Set(files)) {
+  // 過去のページは当時のナビゲーションとフッターを保持する。
+  if (file === "secrets/term.html") continue;
   if (!existsSync(root + file)) continue;
   const html = readFileSync(root + file, "utf8");
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
