@@ -250,6 +250,14 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
     width: 36px;
   }
 
+  .main-navigation > .nav-brand:has(> img) > span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
   .main-navigation .nav-toggle {
     position: relative;
     isolation: isolate;
