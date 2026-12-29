@@ -27,36 +27,52 @@
   }
 }
 
-/* タイトル直下のページリンク */
+.home-title {
+  margin-block-end: 0.75rem;
+  padding: 0;
+  color: #666;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 .home-page-links {
-  --button-hover-lightness: 60%;
-  --button-hover-chroma: 0.2;
   container-type: inline-size;
+  margin-bottom: 2em;
 }
 
 .home-page-links ul {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.25rem, 1vw, 0.5rem);
-  margin-block: 2rem 4rem;
+  margin-block-end: 1.25rem;
   padding: 0;
   list-style: none;
 }
 
-@media (max-width: 767px) {
-  main > h1:has(+ .home-page-links) {
-    margin-block-end: 0;
-  }
-
-  .home-page-links ul {
-    margin-block-start: 0.75rem;
-  }
+.home-hero {
+  display: block;
+  margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
 }
 
-.home-page-links li:nth-child(1) { --button-hover-hue: 198.4; }
-.home-page-links li:nth-child(2) { --button-hover-hue: 136.8; }
-.home-page-links li:nth-child(3) { --button-hover-hue: 76.8; }
-.home-page-links li:nth-child(4) { --button-hover-hue: 18.4; }
+.home-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-link-about { --button-hover-color: oklch(60% 0.25 198.4); }
+.home-link-works { --button-hover-color: oklch(67% 0.25 120.8); }
+.home-link-faq { --button-hover-color: oklch(70% 0.25 90); }
+.home-link-contact { --button-hover-color: oklch(60% 0.20 18.4); }
+
+.home-page-links li {
+  border-radius: 999px;
+  background-color: #f9f9f9;
+  box-shadow: inset 0 0 0 1px #555;
+  color: #000;
+}
 
 .home-page-links a {
   display: flex;
@@ -64,26 +80,42 @@
   justify-content: center;
   min-height: clamp(36px, 8cqi, 64px);
   padding-inline: clamp(0.3rem, 1.5vw, 1.25rem);
-  border-radius: 999px;
-  background: #111;
-  color: #fff;
+  border-radius: inherit;
+  color: inherit;
   font-size: clamp(0.75rem, 2.2vw, 1rem);
   font-weight: 700;
 }
 
 .home-page-links a:is(:hover, :active) {
-  background-color: oklch(var(--button-hover-lightness) var(--button-hover-chroma) var(--button-hover-hue));
+  background-color: var(--button-hover-color);
   text-decoration: none;
+  color: #fff;
 }
 
 .home-page-links a:focus-visible {
-  outline: 2px solid #333;
+  outline: 2px solid #111;
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .home-page-links li {
+    animation: home-link-intro 460ms ease-in-out;
+  }
+
+  .home-page-links li:nth-child(2) { animation-delay: 120ms; }
+  .home-page-links li:nth-child(3) { animation-delay: 240ms; }
+  .home-page-links li:nth-child(4) { animation-delay: 360ms; }
+
   .muroto-mia-bottom:not([hidden]) {
     animation: top-character-enter 200ms ease-out both;
+  }
+}
+
+@keyframes home-link-intro {
+  50% {
+    background-color: var(--button-hover-color);
+    box-shadow: none;
+    color: #fff;
   }
 }
 

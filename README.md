@@ -34,7 +34,8 @@ RewriteRule ^sinkan/?$ /sinkan/2026 [R=302,L]
 
 ### 共通部分の編集
 
-- **ナビ・フッター**。初めてナビの項目や順番を変える人は、先に [Node.js](https://nodejs.org/) をインストールしておいてください。ナビの項目や順番は `.github/scripts/sync-navigation.mjs` で編集し、リポジトリルートで `node .github/scripts/sync-navigation.mjs` を実行します。生成された HTML も一緒にコミットしてください。フッターのページ一覧にも反映されます。各ページのナビとフッターが揃っているかは PR で確認されます。
+- **ヘッダーナビ**。項目や順番は、変更したいページの HTML にある `<nav class="main-navigation">` のリストを直接編集します。
+- **フッター**。ページ一覧は `.github/scripts/sync-footer.mjs` で編集します。[Node.js](https://nodejs.org/) をインストールし、リポジトリルートで `node .github/scripts/sync-footer.mjs` を実行してください。更新された HTML も一緒にコミットします。フッターが揃っているかは PR で確認されます。
 - **CSS**。サイト共通のスタイルは `css/default.css`、ナビのスタイルは `css/navigation.css` にあります。
 - **新歓講座**。日時や紹介文は、各年度の `sinkan/<年度>/index.html` にある `course-data` を編集します。日時は `YYYY-MM-DDTHH:mm` 形式です。担当者を表示しないときは `"showPresenter": false`、配信がないときは `"online": false` を指定します。表示処理は `js/sinkan/courses.js` にあります。
 - **NF 2025・2026**。共通スタイルと表示処理は `css/nf/event.css` と `js/nf/event.js` にあります。NF 2026 固有のスタイルは `css/nf/2026.css` にあります。

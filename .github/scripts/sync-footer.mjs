@@ -19,20 +19,6 @@ const links = [
   ["contact.html", "CONTACT"],
 ];
 
-function renderNavigation(file, indent, newline) {
-  const relativeRoot = posix.relative(posix.dirname(file), ".");
-  const prefix = relativeRoot ? relativeRoot + "/" : "";
-  return [
-    "<!-- 共通ナビゲーションは sync-navigation.mjs で更新 -->",
-    '<nav role="navigation" aria-label="メインナビゲーション" class="main-navigation">',
-    `  <a class="nav-brand" href="${prefix}index.html"><span>C.2.B project</span></a>`,
-    "  <ul>",
-    ...links.map(([href, label]) => `    <li><a href="${prefix}${href}"><span>${label}</span></a></li>`),
-    "  </ul>",
-    "</nav>",
-  ].map((line) => indent + line).join(newline);
-}
-
 function renderFooter(file, indent, newline) {
   const relativeRoot = posix.relative(posix.dirname(file), ".");
   const prefix = relativeRoot ? relativeRoot + "/" : "";
@@ -59,28 +45,27 @@ function renderFooter(file, indent, newline) {
 
 const footer = /^([\t ]*)(?:<footer class="site-footer">[\s\S]*?<\/footer>|<footer>\s*<div class="copyright" id="copyright"><\/div>\s*<\/footer>)/gm;
 
-const navigation = /^([\t ]*)(?:<!-- 共通ナビゲーションは sync-navigation\.mjs で更新 -->\r?\n[\t ]*)?<nav\b[^>]*\bclass="main-navigation"[^>]*>[\s\S]*?<\/nav>/gm;
 const outdated = [];
 let count = 0;
 for (const file of new Set(files)) {
-  // 過去のページは当時のナビゲーションとフッターを保持する。
+  // 過去のページは当時のフッターを保持する。
   if (file === "secrets/term.html") continue;
   if (!existsSync(root + file)) continue;
   const html = readFileSync(root + file, "utf8");
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
-  const updated = html.replace(navigation, (_, indent) => {
+  const updated = html.replace(footer, (_, indent) => {
     count++;
-    return renderNavigation(file, indent, newline);
-  }).replace(footer, (_, indent) => renderFooter(file, indent, newline));
+    return renderFooter(file, indent, newline);
+  });
   if (html === updated) continue;
   if (check) outdated.push(file);
   else writeFileSync(root + file, updated, "utf8");
 }
 
 if (outdated.length) {
-  console.error("Run node .github/scripts/sync-navigation.mjs to update:");
+  console.error("Run node .github/scripts/sync-footer.mjs to update:");
   console.error(outdated.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`${check ? "Checked" : "Synced"} ${count} shared navigation blocks and their footers.`);
+  console.log(`${check ? "Checked" : "Synced"} ${count} shared footers.`);
 }
