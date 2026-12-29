@@ -6,9 +6,11 @@
     <title>Contact | C.2.B project | ニコニコ系総合創作サークル</title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
     <link href="./css/navigation.css" rel="stylesheet" />
+    <link href="./css/contact.css" rel="stylesheet" />
     <link rel="icon" href="images/favicon.ico" />
     <link rel="apple-touch-icon" href="images/icons/icon.png" />
     <script src="./js/navigation.js" defer></script>
+    <script src="./js/contact.js" defer></script>
   </head>
 
   <body>
@@ -28,64 +30,101 @@
       </nav>
     </header>
     <main>
-      <h1 id="inquiry">
+      <h1>
         <span class="h1-subtitle">お問い合わせ</span>
         CONTACT
       </h1>
 
-      <nav class="page-toc" aria-label="このページの目次">
-        <ul>
-          <li><a href="#inquiry">お問い合わせ</a></li>
-          <li><a href="#join">入会申請</a></li>
-        </ul>
-      </nav>
+      <div class="contact-tabs" hidden>
+        <button id="join-tab" type="button" aria-controls="join">入会申請</button>
+        <button id="inquiry-tab" type="button" aria-controls="inquiry">お問い合わせ</button>
+      </div>
 
-      <section>
-        <h2>お問い合わせ</h2>
+      <section id="join" class="contact-panel" aria-label="入会申請">
         <p>
-          当サークルについて、意見や質問等ございましたら下記メールアドレスにお気軽にお問い合わせください。
+          現時点で大学生または大学院生である方は入会が可能です。下記フォームから申請をお願いいたします。
         </p>
         <p>
-          <strong>c2bpro＠gmail.com</strong>
-          (＠は半角に置き換えて下さい)
+          申請後は、c2bpro＠gmail.comより、<b>ご記載のメールアドレス宛に返信</b>いたします。返信内容に従って入会手続きをお願いいたします。
         </p>
-        <p>
-          また、Xに当サークルのアカウントを設けています。
-          多くの情報はこちらで流しておりますので、興味のある方はぜひフォローをお願いします！DMへのお問い合わせも対応いたします。
+        <p id="join-form-note">
+          送っていただいた情報は代表陣の中だけで管理し、サークル運営上必要な時（緊急連絡等）のみに使用します。<b>サークル内ではハンドルネームで活動していただけます。</b>
         </p>
+        <form class="contact-form" data-contact-form="join" method="post" action="/api/contact" aria-describedby="join-form-note">
+          <fieldset>
+            <div class="contact-fields">
+              <label for="join-name">氏名</label>
+              <input id="join-name" name="name" type="text" autocomplete="name" placeholder="室戸 みあ" maxlength="100" required />
+
+              <label for="join-handle">ハンドルネーム</label>
+              <input id="join-handle" name="handle" type="text" autocomplete="nickname" placeholder="mia" maxlength="100" required />
+
+              <label for="join-university">大学・大学院名</label>
+              <input id="join-university" name="university" type="text" placeholder="京都大学" maxlength="100" required />
+
+              <label for="join-department">学部・学科・専攻等</label>
+              <input id="join-department" name="department" type="text" placeholder="ねこ学部 ねこ学科" maxlength="100" required />
+
+              <label for="join-year">回生・学年</label>
+              <input id="join-year" name="year" type="text" placeholder="2回生 / 修士1年" maxlength="40" required />
+
+              <label for="join-email">連絡先メールアドレス</label>
+              <input id="join-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
+
+              <label for="join-commute">京大までの通学時間（目安）</label>
+              <input id="join-commute" name="commute" type="text" placeholder="電車と徒歩で約30分 / 新幹線で3時間" maxlength="100" required />
+
+              <label for="join-other">その他（任意）</label>
+              <textarea id="join-other" name="other" placeholder="伝えておきたいことがあればご記入ください。" rows="4" maxlength="1000"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="contact-verification"></div>
+          <button type="submit" disabled>上記内容で送信</button>
+          <p class="contact-status" role="status"></p>
+        </form>
         <p>
-          《　<a href="https://x.com/C2Bproject" target="_blank"
-            >@C2Bproject</a
-          >　》
+          メールで申請する場合は、<strong>c2bpro＠gmail.com</strong>（＠は半角に変更）宛に、件名を「入会申請」として上の項目をお送りください。
         </p>
       </section>
 
-      <section>
-        <h2 id="join">入会申請</h2>
-        <p>
-          現時点で大学生または大学院生である方は入会が可能です。
+      <section id="inquiry" class="contact-panel" aria-label="お問い合わせ">
+        <p id="contact-form-note">
+          活動への疑問、見学の申込など、下記フォームまたは<a href="https://x.com/C2Bproject" target="_blank">公式Xアカウント</a>のDMからお気軽にお問い合わせください！
         </p>
-        <p>
-          入会希望の方は、<strong>c2bpro＠gmail.com</strong>(＠は半角) 宛に、以下の内容をお送りください。
+        <p id="contact-form-restrictions">
+          ※自社サービスの宣伝、アンケートへの協力依頼等のお問い合わせはお控えください。
         </p>
-        <ul>
-          <li>件名に「入会申請」</li>
-          <li>氏名</li>
-          <li>ハンドルネーム</li>
-          <li>大学名、学部学科、回生</li>
-          <li>
-            重要事項連絡先(メールアドレス、LINEID、TwitterIDなど、連絡のつくもの)
-          </li>
-          <li>京大までの通学時間(だいたいで結構です)</li>
-        </ul>
+        <form id="contact-form-heading" class="contact-form" data-contact-form="inquiry" method="post" action="/api/contact" aria-describedby="contact-form-note contact-form-restrictions">
+          <fieldset>
+            <div class="contact-fields">
+              <label for="contact-category">お問い合わせの種別</label>
+              <select id="contact-category" name="category" required>
+                <option value="" selected disabled>種別を選択</option>
+                <option value="サークル活動・見学">サークル活動・見学</option>
+                <option value="イベント・頒布物">イベント・頒布物</option>
+                <option value="取材・出演などのご依頼">取材・出演などのご依頼</option>
+                <option value="ウェブサイトについて">ウェブサイトについて</option>
+                <option value="その他">その他</option>
+              </select>
+
+              <label for="contact-email">返信先メールアドレス</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
+
+              <label for="contact-message">お問い合わせ内容</label>
+              <textarea id="contact-message" name="message" placeholder="例：見学希望です。見学可能な日時を教えてください。" rows="7" maxlength="3000" required></textarea>
+            </div>
+          </fieldset>
+
+          <div class="contact-verification"></div>
+          <button type="submit" disabled>上記内容で送信</button>
+          <p class="contact-status" role="status"></p>
+        </form>
         <p>
-          その後、返信内容に従って入会手続きをお願いいたします。
-        </p>
-        <p>
-          ※送っていただいた情報は代表陣の中だけで管理し、サークル運営上必要な時(緊急連絡等)のみに使用します。
-          サークル内ではハンドルネームで活動していただけます。
+          メールでのお問い合わせは <strong>c2bpro＠gmail.com</strong>（＠は半角に変更）へお送りください。
         </p>
       </section>
+      <noscript><p>フォームのご利用には JavaScript が必要です。メールでもご連絡いただけます。</p></noscript>
     </main>
     <div class="muroto-mia-bottom">
       <a href="./muroto-mia.html">

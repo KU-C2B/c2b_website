@@ -1,0 +1,139 @@
+.contact-tabs:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.contact-tabs {
+  margin-block-end: 1.75rem;
+}
+
+.contact-tabs button {
+  padding: 0.8rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid #ccc;
+  background: transparent;
+  color: #686868;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-tabs button[aria-selected="true"] {
+  border-bottom-color: #222;
+  box-shadow: inset 0 -2px #222;
+  color: #222;
+}
+
+.contact-panel + .contact-panel:not([role="tabpanel"]) {
+  margin-block-start: 2rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+  margin-block: 1.25rem;
+  margin-inline: auto;
+}
+
+.contact-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+}
+
+.contact-form label {
+  font-weight: 700;
+}
+
+.contact-form label:not(:first-child) {
+  margin-block-start: 0.75rem;
+}
+
+.contact-form :is(input, select, textarea) {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: #ededed;
+  color: #222;
+  font: inherit;
+}
+
+.contact-form :is(input, select, textarea):focus {
+  outline: none;
+}
+
+.contact-form :is(input, textarea)::placeholder,
+.contact-form select:invalid {
+  color: #616161;
+  opacity: 1;
+}
+
+.contact-form select option {
+  color: #222;
+}
+
+.contact-form textarea {
+  display: block;
+  resize: vertical;
+}
+
+.contact-form button {
+  justify-self: center;
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: #222;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.contact-form button:focus-visible,
+.contact-tabs button:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 3px;
+}
+
+.contact-verification {
+  width: 100%;
+  max-width: 20rem;
+  justify-self: center;
+}
+
+.contact-status {
+  margin: 0;
+  text-align: center;
+}
+
+.contact-status[data-error="true"] {
+  color: #a5263d;
+}
+
+@media (min-width: 42rem) {
+  .contact-fields {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 1rem 1.25rem;
+    align-items: start;
+  }
+
+  .contact-fields label,
+  .contact-fields label:not(:first-child) {
+    margin-block-start: 0;
+    padding-block: 0.65rem;
+  }
+}

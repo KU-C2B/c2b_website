@@ -38,6 +38,17 @@ GitHub Pages のプレビューは `/c2b_website/` 以下で配信されます�
 
 検索エンジンに知らせる公開 URL を追加・変更したら、`sitemap.xml` を更新します。本番の Search Console プロパティに送信するファイルは [sitemap.xml](https://c2b-website.c2bpro.workers.dev/sitemap.xml) です。
 
+### お問い合わせフォーム
+
+「入会申請」と「お問い合わせ」の両フォームから送信された内容は、Cloudflare Email Service が `c2bpro@gmail.com` に通知します。通知メールの「返信」で、フォームのメールアドレス欄に入力された相手へ直接返信できます。
+
+公開時は Cloudflare ダッシュボードで次を設定します。
+
+1. **Email Service → Destination Addresses** に `c2bpro@gmail.com` を追加し、届いた確認メールから承認します。
+2. **Turnstile** でウィジェットを作成し、ホスト名に `c2b-website.c2bpro.workers.dev` を登録します。
+3. **Workers & Pages → c2b-website → Settings → Variables and Secrets** で、Turnstile のサイトキーを `TURNSTILE_SITE_KEY`（テキスト）、シークレットキーを `TURNSTILE_SECRET_KEY`（シークレット）として設定します。
+4. `main` にマージしてデプロイが完了したら、本番の `/contact` で両方のフォームからテスト送信し、Gmail への到着と返信先を確認します。
+
 ### 共通部分の編集
 
 - **ヘッダーナビ**。項目や順番は、変更したいページの HTML にある `<nav class="main-navigation">` のリストを直接編集します。
