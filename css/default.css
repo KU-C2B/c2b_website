@@ -20,7 +20,7 @@ html {
 }
 
 body {
-  --mia-overlay-width: min(20vw, 400px);
+  --mia-overlay-width: clamp(50px, 18vw, 200px);
   max-width: var(--site-max-width);
   margin: 0 auto 200px;
   color: #000133;
@@ -251,8 +251,8 @@ address {
 }
 
 .site-footer nav a {
-  color: #555;
-  font-weight: 600;
+  color: #333;
+  font-weight: 500;
 }
 
 .site-footer-meta {
