@@ -1,9 +1,9 @@
 # c2b_website
 
 C2B のホームページ管理用です。
-この Git リポジトリの main ブランチが Cloudflare Workers の本番サイトに自動的にデプロイされます。
+この Git リポジトリの `main` ブランチが Cloudflare Workers の[本番サイト](https://c2b-website.c2bpro.workers.dev/)に自動的にデプロイされます。
 
-ページ内容を変更する場合は fc2 のファイルマネージャーや FTP で直接変更するのではなく、この Git の **develop に push** し、プレビューを確認してから **Pull Request で main にマージ**してください。
+ページ内容を変更する場合は、この Git の **develop に push** し、プレビューを確認してから **Pull Request で main にマージ**してください。
 
 ### プレビュー
 
@@ -11,15 +11,16 @@ C2B のホームページ管理用です。
 
 developブランチにプッシュすると、[プレビュー](https://ku-c2b.github.io/c2b_website/)から開けます。
 
-develop ブランチは、Apache サーバーを利用せず配信しているため、一部のリンクなどが正しく動作しない場合があります。
+GitHub Pages のプレビューは `/c2b_website/` 以下で配信されます。
 
-- 具体的には、サイトトップからの絶対パスで指定したページはプレビューでは見れません。(今のページからの相対パスなら可)
-- リダイレクトを介する場合もうまくリンクされません
-- 本番環境のほうでは問題なく動作します
+- `/` で始まるリンクは GitHub Pages のドメイン直下を指すため、プレビューでは一部のリンクが動作しません。
+- `_redirects` で設定している `/nf` や `/sinkan` の転送は Cloudflare の本番環境で確認できます。
 
 #### デプロイ
 
-developからmainブランチにpull request → mergeで正式なページとして反映される。
+`develop` から `main` への PR をマージすると、Cloudflare が公開用ファイルを `dist/` にまとめて配信します。Worker の名前と公開フォルダは `wrangler.jsonc` で設定しています。
+
+デプロイの進捗やエラーは、Cloudflare ダッシュボードの **Workers & Pages → c2b-website** で確認できます。
 
 ### リダイレクト
 
@@ -30,6 +31,12 @@ developからmainブランチにpull request → mergeで正式なページと�
 /sinkan /sinkan/2026/ 302
 /sinkan/ /sinkan/2026/ 302
 ```
+
+旧サイト `https://c2bproject.web.fc2.com/` は、旧 URL のパスを引き継いで Cloudflare の本番サイトへ `301` で転送します。旧サイトの転送設定を変更するときは、FC2 のファイルマネージャーで公開ルートの `.htaccess` を編集してください。GitHub Actions の旧 FC2 向け FTP デプロイは、転送設定の上書きを防ぐため無効にして運用します。
+
+### サイトマップ
+
+検索エンジンに知らせる公開 URL を追加・変更したら、`sitemap.xml` を更新します。本番の Search Console プロパティに送信するファイルは [sitemap.xml](https://c2b-website.c2bpro.workers.dev/sitemap.xml) です。
 
 ### 共通部分の編集
 
@@ -42,21 +49,6 @@ developからmainブランチにpull request → mergeで正式なページと�
 ### PR時にエラーが出る場合
 
 画像パスやページリンクの先を検査し、存在しない場合はエラーを返すようにしています。エラーメッセージを見て、該当箇所を修正してからチェックしてください。
-
-### 旧 FC2 サイトへの FTP 接続でエラーが出る場合
-
-しばらく使用していない場合、FTP接続がロックされることがあるようです。fc2ホームページにログインしてFTP設定から有効化する必要があります（**530エラー**）。
-
-それでもうまくいかない場合、変数が書き換わっている可能性が考えられます。
-
-リポジトリのSettings -> Security and quality -> Secrets and Variables -> Actionsを開いて、FTPの各変数を同期してください。
-
-- `FTP_PASSWORD`: 現在のFTPパスワード
-- `FTP_SERVER`: ホスト名（ホストアドレス）
-- `FTP_USERNAME`: ユーザー名
-- `FTP_SERVER_DIR`: FTPサーバー上の配置先フォルダ
-
-**550エラー**が出たら、まずActionsのログに出ているパスと、fc2のファイルマネージャーにあるファイル名・フォルダ名を見比べてください。年度や末尾の数字にずれがないかも確認します。配置先のフォルダが実際に足りない場合は、fc2で作成してください。
 
 <br>
 <br>
@@ -194,14 +186,14 @@ JavaScriptという言語を使うことで、HTML、CSSでは足りない複雑
 pngは読み込みに5億年掛かるので、できる限り[WebP変換](https://saruwakakun.com/tools/png-jpeg-to-webp/)等でWebPに変換して、トップの画像以外は遅延読み込み(`<img src="example.webp" loading="lazy">`)にするとよいです。
 
 サイズも調整し、1枚200KB以内、ページ全体で1.6MB前後になるようにするとよいです。
-- というのが普通の基準ですが、fc2は貧弱らしいのでもっと小さくしたい
 
 #### その他のファイル
 
 - `.github` GitHubでの自動テスト用のコードです
 - `.gitignore`  gitの管理対象から外したいファイルを登録するファイルです
+- `wrangler.jsonc`  Cloudflare Workers の名前と公開フォルダを設定します。
 - `_redirects`  Cloudflare Workers のリダイレクトを設定します。新しい年度のページを追加したら更新します。
-- `.htaccess`  旧 FC2 サイトのリダイレクト設定です。
+- `.htaccess`  旧 FC2 で使っていた設定です。現在の `301` 転送は FC2 側のファイルで設定しています。
 - `sitemap.xml`  検索エンジンに公開ページのURLを伝える一覧です。検索エンジンに載せたいページがあれば追記します。
-- `google13b809cce0c88199.html`  Googleの検索順位を管理するGoogle Search Consoleで、サイトの所有権を確認するためのファイルです。
+- `google13b809cce0c88199.html`  旧 FC2 サイトの Search Console 所有権確認用ファイルです。Cloudflare の本番サイトの確認タグは `index.html` の `<head>` にあります。
 - `README.md `: この説明を書いているファイルです。VSCode等で確認する場合は、マークダウンのプレビューで表示してください。
