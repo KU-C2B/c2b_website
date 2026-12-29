@@ -135,8 +135,8 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
     opacity: 1;
   }
 
-  .main-navigation :is(a, .nav-toggle):hover::before,
-  .main-navigation :is(a, .nav-toggle):hover > span {
+  .main-navigation :is(a:not(.nav-brand), .nav-toggle):hover::before,
+  .main-navigation :is(a:not(.nav-brand), .nav-toggle):hover > span {
     transform: scale(0.94);
   }
 }
@@ -152,14 +152,14 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
   box-shadow: var(--nav-pressed-shadow);
 }
 
-.main-navigation :is(a, .nav-toggle):active::before,
-.main-navigation :is(a, .nav-toggle):active > span {
+.main-navigation :is(a:not(.nav-brand), .nav-toggle):active::before,
+.main-navigation :is(a:not(.nav-brand), .nav-toggle):active > span {
   transform: scale(0.94);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .main-navigation :is(a, .nav-toggle)::before,
-  .main-navigation :is(a, .nav-toggle) > span {
+  .main-navigation :is(a:not(.nav-brand), .nav-toggle)::before,
+  .main-navigation :is(a:not(.nav-brand), .nav-toggle) > span {
     transition: transform 80ms ease-out;
   }
 }
@@ -184,10 +184,13 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
 .main-navigation > .nav-brand {
   display: flex;
   flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
   padding-inline: 2rem;
   font-family: Arial, sans-serif;
   font-size: clamp(1rem, 2vw, 1.25rem);
   white-space: nowrap;
+  font-weight: 500;
 }
 
 .main-navigation > .nav-brand img {
