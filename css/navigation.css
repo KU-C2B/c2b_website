@@ -193,6 +193,10 @@ header:has(> .main-navigation):not(.has-header-image) > .social {
   font-weight: 500;
 }
 
+.main-navigation > .nav-brand:has(> img) {
+  padding-inline-start: 1.25rem;
+}
+
 .main-navigation > .nav-brand img {
   width: 50px;
   height: auto;
