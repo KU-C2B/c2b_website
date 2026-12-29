@@ -16,7 +16,7 @@ const htmlIds = new Map();
 const references = [];
 const errors = [];
 const sites = [
-  { name: "FC2", origin: "https://c2bproject.web.fc2.com", prefix: "" },
+  { name: "Cloudflare Workers", origin: "https://c2b-website.c2bpro.workers.dev", prefix: "" },
   { name: "GitHub Pages", origin: "https://ku-c2b.github.io", prefix: "/c2b_website" },
 ];
 
