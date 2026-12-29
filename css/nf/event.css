@@ -1,3 +1,5 @@
+@import url("../typography.css");
+
 body,
 html {
   margin: 0;
@@ -29,7 +31,6 @@ img {
 
 /* NF event styles */
 :root {
-  --event-font: "Noto Sans JP", sans-serif;
   --text-color: #1d1a26;
   --bg-color: #fff7f3;
   --accent-color: #ed7a70;
@@ -50,7 +51,6 @@ img {
 }
 
 body {
-  font-family: var(--event-font);
   color: var(--text-color);
   line-height: 1.6;
   background: var(--bg-color);
@@ -67,7 +67,6 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--event-font);
   letter-spacing: 0.05em;
   color: var(--text-color);
 }
@@ -365,7 +364,6 @@ h4 {
 
 .content-live .program-label {
   margin: 0.67em 0 0;
-  font-family: var(--event-font);
   font-size: 1rem;
   color: var(--text-color);
   text-transform: uppercase;
