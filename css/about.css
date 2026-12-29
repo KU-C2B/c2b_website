@@ -63,7 +63,7 @@
 
 .activity-table {
   width: min(100%, 48rem);
-  margin: 1rem auto 0;
+  margin: 2rem auto 0;
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
