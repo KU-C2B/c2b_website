@@ -11,13 +11,12 @@ async function loadTurnstile(endpoint) {
   const { siteKey } = await response.json();
 
   const script = document.createElement("script");
-  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=c2bContactTurnstileLoaded";
   await new Promise((resolve, reject) => {
-    script.onload = resolve;
+    window.c2bContactTurnstileLoaded = resolve;
     script.onerror = reject;
     document.head.append(script);
   });
-  await new Promise((resolve) => window.turnstile.ready(resolve));
   return siteKey;
 }
 
