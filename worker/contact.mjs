@@ -14,7 +14,7 @@ const applicationFields = [
   ["name", "氏名", 100],
   ["handle", "ハンドルネーム", 100],
   ["university", "大学名", 100],
-  ["department", "学部・学科、または研究科・専攻", 100],
+  ["department", "学部・学科・専攻等", 100],
   ["year", "回生・学年", 40],
   ["commute", "京大までの通学時間", 100],
 ];
