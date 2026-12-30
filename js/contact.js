@@ -23,6 +23,7 @@ async function loadTurnstile(endpoint) {
 function setupContactForm(form) {
   const kind = form.dataset.contactForm;
   const fields = form.querySelector("fieldset");
+  const consent = form.elements.namedItem("privacyConsent");
   const submit = form.querySelector("button[type=submit]");
   const verification = form.querySelector(".contact-verification");
   const status = form.querySelector(".contact-status");
@@ -38,12 +39,14 @@ function setupContactForm(form) {
   }
 
   function updateSubmit() {
-    submit.disabled = sending || !token;
+    submit.disabled = sending || !token || !consent.checked;
   }
+
+  consent.addEventListener("change", updateSubmit);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (sending || !token) return;
+    if (sending || !token || !consent.checked) return;
 
     const fieldsByName = Object.fromEntries(new FormData(form));
     const body = JSON.stringify({ ...fieldsByName, kind, token });

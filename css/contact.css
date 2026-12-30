@@ -53,11 +53,16 @@
   font-weight: 700;
 }
 
+.contact-required {
+  margin-inline-start: 0.25em;
+  color: #e22;
+}
+
 .contact-form label:not(:first-child) {
   margin-block-start: 0.75rem;
 }
 
-.contact-form :is(input, select, textarea) {
+.contact-form :is(input:not([type="checkbox"]), select, textarea) {
   width: 100%;
   padding: 0.65rem 0.75rem;
   border: 0;
@@ -67,7 +72,7 @@
   font: inherit;
 }
 
-.contact-form :is(input, select, textarea):focus {
+.contact-form :is(input:not([type="checkbox"]), select, textarea):focus {
   outline: none;
 }
 
@@ -84,6 +89,33 @@
 .contact-form textarea {
   display: block;
   resize: vertical;
+}
+
+.contact-consent {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  margin-block-start: 1rem;
+}
+
+.contact-consent label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.contact-consent input[type="checkbox"] {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: #222;
+}
+
+.contact-consent a {
+  text-decoration: underline;
 }
 
 .contact-form button {
@@ -121,7 +153,7 @@
 }
 
 .contact-status[data-error="true"] {
-  color: #a5263d;
+  color: #e22;
 }
 
 @media (min-width: 42rem) {

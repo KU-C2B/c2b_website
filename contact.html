@@ -53,29 +53,35 @@
         <form class="contact-form" data-contact-form="join" method="post" action="/api/contact" aria-describedby="join-form-note">
           <fieldset>
             <div class="contact-fields">
-              <label for="join-name">氏名</label>
+              <label for="join-name">氏名<span class="contact-required" aria-hidden="true">*</span></label>
               <input id="join-name" name="name" type="text" autocomplete="name" placeholder="室戸 みあ" maxlength="100" required />
 
-              <label for="join-handle">ハンドルネーム</label>
+              <label for="join-handle">ハンドルネーム<span class="contact-required" aria-hidden="true">*</span></label>
               <input id="join-handle" name="handle" type="text" autocomplete="nickname" placeholder="mia" maxlength="100" required />
 
-              <label for="join-university">大学・大学院名</label>
+              <label for="join-university">大学・大学院名<span class="contact-required" aria-hidden="true">*</span></label>
               <input id="join-university" name="university" type="text" placeholder="京都大学" maxlength="100" required />
 
-              <label for="join-department">学部・学科・専攻等</label>
+              <label for="join-department">学部・学科・専攻等<span class="contact-required" aria-hidden="true">*</span></label>
               <input id="join-department" name="department" type="text" placeholder="ねこ学部 ねこ学科" maxlength="100" required />
 
-              <label for="join-year">回生・学年</label>
+              <label for="join-year">回生・学年<span class="contact-required" aria-hidden="true">*</span></label>
               <input id="join-year" name="year" type="text" placeholder="2回生 / 修士1年" maxlength="40" required />
 
-              <label for="join-email">連絡先メールアドレス</label>
+              <label for="join-email">連絡先メールアドレス<span class="contact-required" aria-hidden="true">*</span></label>
               <input id="join-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
 
-              <label for="join-commute">京大までの通学時間（目安）</label>
+              <label for="join-commute">京大までの通学時間（目安）<span class="contact-required" aria-hidden="true">*</span></label>
               <input id="join-commute" name="commute" type="text" placeholder="電車と徒歩で約30分 / 新幹線で3時間" maxlength="100" required />
 
               <label for="join-other">その他（任意）</label>
               <textarea id="join-other" name="other" placeholder="伝えておきたいことがあればご記入ください。" rows="4" maxlength="1000"></textarea>
+            </div>
+            <div class="contact-consent">
+              <label>
+                <input name="privacyConsent" type="checkbox" value="accepted" required />
+                <span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する<span class="contact-required" aria-hidden="true">*</span></span>
+              </label>
             </div>
           </fieldset>
 
@@ -98,7 +104,7 @@
         <form id="contact-form-heading" class="contact-form" data-contact-form="inquiry" method="post" action="/api/contact" aria-describedby="contact-form-note contact-form-restrictions">
           <fieldset>
             <div class="contact-fields">
-              <label for="contact-category">お問い合わせの種別</label>
+              <label for="contact-category">お問い合わせの種別<span class="contact-required" aria-hidden="true">*</span></label>
               <select id="contact-category" name="category" required>
                 <option value="" selected disabled>種別を選択</option>
                 <option value="サークル活動・見学">サークル活動・見学</option>
@@ -108,11 +114,17 @@
                 <option value="その他">その他</option>
               </select>
 
-              <label for="contact-email">返信先メールアドレス</label>
+              <label for="contact-email">返信先メールアドレス<span class="contact-required" aria-hidden="true">*</span></label>
               <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
 
-              <label for="contact-message">お問い合わせ内容</label>
+              <label for="contact-message">お問い合わせ内容<span class="contact-required" aria-hidden="true">*</span></label>
               <textarea id="contact-message" name="message" placeholder="例：見学希望です。見学可能な日時を教えてください。" rows="7" maxlength="3000" required></textarea>
+            </div>
+            <div class="contact-consent">
+              <label>
+                <input name="privacyConsent" type="checkbox" value="accepted" required />
+                <span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する<span class="contact-required" aria-hidden="true">*</span></span>
+              </label>
             </div>
           </fieldset>
 

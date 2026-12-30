@@ -21,6 +21,19 @@ html {
   );
 }
 
+/* 代表陣のタグとトップの活動カードで使うジャンル色 */
+[data-tag="singing"] { --tag-color: oklch(68% 0.16 5); }
+[data-tag="art"] { --tag-color: oklch(64% 0.17 25); }
+[data-tag="trpg"] { --tag-color: oklch(68% 0.18 70); }
+[data-tag="writing"] { --tag-color: oklch(70% 0.20 100); }
+[data-tag="video"] { --tag-color: oklch(65% 0.17 140); }
+[data-tag="dev"] { --tag-color: oklch(68% 0.14 190); }
+[data-tag="dtm"] { --tag-color: oklch(68% 0.14 220); }
+[data-tag="gamer"] { --tag-color: oklch(65% 0.15 280); }
+[data-tag="cosplay"] { --tag-color: oklch(65% 0.15 310); }
+[data-tag="dance"] { --tag-color: oklch(68% 0.14 350); }
+[data-tag="otamatone"] { --tag-color: oklch(68% 0 280); }
+
 body {
   --mia-overlay-width: clamp(50px, 18vw, 200px);
   max-width: var(--site-max-width);
@@ -49,7 +62,51 @@ a:hover {
   text-decoration: underline;
 }
 
-:is(.home-page-links, .page-toc, .site-footer) a {
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-block-start: 0.5rem;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding-block: 0.5rem;
+  padding-inline: 1.125rem 0.75rem;
+  border: 2px solid #111;
+  border-radius: 999px;
+  color: #111;
+  font: inherit;
+  font-weight: 500;
+  text-align: center;
+}
+
+.action-button::after {
+  content: "";
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-inline-start: auto;
+  background: url("../images/icons/arrow_forward_ios.svg") center / contain no-repeat;
+}
+
+.action-button:hover {
+  box-shadow: inset 0 0 0 1px #111;
+  text-decoration: none;
+}
+
+.action-button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+:is(.page-toc, .site-footer) a {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -93,13 +150,17 @@ h1:where(:not(.h1-custom, :has(img))) {
   overflow-wrap: anywhere;
 }
 
+.h1-subtitle,
+.h2-subtitle {
+  color: #666;
+  font-size: clamp(0.8rem, 1.5vw, 0.8rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 .h1-subtitle {
   display: block;
   margin-block-end: 0.35rem;
-  color: #666;
-  font-size: clamp(0.75rem, 2vw, 0.95rem);
-  font-weight: 500;
-  line-height: 1.5;
   text-align: right;
 }
 
@@ -109,19 +170,45 @@ h1 img {
 }
 
 h2 {
-  font-size: 30px;
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
   line-height: 1;
-  margin-top: 0;
+  margin-top: 10px;
   margin-bottom: 30px;
   padding-block-end: 0.55em;
   color: #111;
   background: var(--heading-rainbow) left bottom / 3.5rem 3px no-repeat;
 }
 
+h2:has(> .h2-subtitle) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block-end: 0;
+  background: none;
+}
+
+h2 > .h2-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  order: 1;
+}
+
+h2 > .h2-subtitle::before {
+  content: "";
+  flex: 0 0 3.5rem;
+  height: 3px;
+  background: var(--heading-rainbow);
+}
+
 /* セクション間と、同じセクション内の見出し間に余白を取る。 */
 :where(main section + section, main article + article):where(:has(> h2:first-child)),
 :where(main) h2:where(:not(:first-child)) {
-  margin-block-start: 50px;
+  margin-block-start: clamp(3rem, 10vw, 5rem);
+}
+
+:where(main section:has(> .action-buttons:last-child) + section:has(> h2:first-child)) {
+  margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 :where(main) h1 {
