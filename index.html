@@ -13,7 +13,7 @@
     </title>
     <link href="./css/default.css" rel="stylesheet" type="text/css" />
     <link href="./css/navigation.css" rel="stylesheet" />
-    <link href="./css/top.css?v=22" rel="stylesheet" type="text/css" />
+    <link href="./css/top.css?v=25" rel="stylesheet" type="text/css" />
     <link rel="icon" href="images/favicon.ico" />
     <link rel="apple-touch-icon" href="images/icons/icon.png" />
     <script src="./js/navigation.js" defer></script>
@@ -52,57 +52,130 @@
         />
       </picture>
 
-      <nav class="home-page-links" aria-label="ページ一覧">
-        <ul>
-          <li class="home-link-about"><a href="about.html">ABOUT</a></li>
-          <li class="home-link-works"><a href="work.html">WORKS</a></li>
-          <li class="home-link-faq"><a href="faq.html">FAQ</a></li>
-          <li class="home-link-contact"><a href="contact.html">CONTACT</a></li>
-        </ul>
-      </nav>
-
       <section>
-        <h2>C.2.B project へようこそ</h2>
+        <h2>
+          <span lang="en">WELCOME</span>
+          <span class="h2-subtitle">C.2.B project へようこそ！</span>
+        </h2>
         <p>
           こんにちは、<b>ニコニコ系総合創作サークル C.2.B project</b>です！
           イラスト、DTM、コスプレ、小説、踊ってみた、歌ってみた、ゲーム開発、動画編集、料理など、幅広く創作活動を行っています。
         </p>
         <p>
-          京都大学を中心に活動している<b>インカレサークル</b>で、京産、京女、同女、立命館やその他大学の方も多く所属してます。
-          大学、学年を問わず誰でも歓迎です！詳しくは<a href="about.html"
-            >C.2.B projectとは</a
-          >をご覧ください。
+          <b>京都大学</b>を中心に活動している<b>インカレサークル</b>で、京産、京女、同女、立命館やその他大学の方も多く所属してます。
+          大学、学年を問わず誰でも歓迎です！
         </p>
+        <div class="action-buttons">
+          <a class="action-button" href="about.html">詳しく見る</a>
+        </div>
+      </section>
+
+      <section class="home-activities" aria-labelledby="activities-heading">
+        <h2 id="activities-heading">PICK UP<span class="h2-subtitle">活動ピックアップ</span></h2>
+        <ul class="home-activity-grid" role="list">
+          <li>
+            <a class="home-activity-card" data-tag="dance" href="./nf/2026/index.html#performance">
+              <img src="images/nf/2026/performance.webp" alt="" loading="lazy" />
+              <div class="home-activity-copy">
+                <h3>踊ってみた・コスプレ</h3>
+                <p>踊ってみたの動画投稿やステージ出演、コスプレなど。NFでは衣装も楽しめるステージを披露しています。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="home-activity-card" data-tag="dtm" href="work.html#compilation">
+              <img src="images/nf/2026/compi.webp" alt="" loading="lazy"
+                style="object-position: center 0%; "
+              />
+              <div class="home-activity-copy">
+                <h3>音楽・DTM</h3>
+                <p>作曲やボカロ、歌ってみたなど。会員の楽曲を集めたコンピレーションCDも制作しています。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="home-activity-card" data-tag="video" href="work.html#videos">
+              <img src="images/nf/2026/live.webp" alt="" loading="lazy" />
+              <div class="home-activity-copy">
+                <h3>動画・MMD</h3>
+                <p>動画を制作・編集してニコニコ動画などに投稿。NFではMMDライブも開催しています。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="home-activity-card" data-tag="art" href="work.html#illustration">
+              <img src="images/nf/2023/illustbook.webp" alt="" loading="lazy" />
+              <div class="home-activity-copy">
+                <h3>イラスト</h3>
+                <p>会員が描いたイラストを集めて合同誌を作り、京都大学11月祭（NF）などで頒布しています。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="home-activity-card" data-tag="writing" href="work.html#writing">
+              <div class="home-activity-media">
+                <img
+                  src="images/nf/2026/textbook_mini.webp"
+                  alt=""
+                  loading="lazy"
+                  style="object-position: center 15%; transform: scale(1.4);"
+                />
+              </div>
+              <div class="home-activity-copy">
+                <h3>小説・文芸</h3>
+                <p>小説やエッセイ、短歌などを執筆。会員の文章作品を集めた「文字本」も発行しています。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="home-activity-card" data-tag="gamer" href="./nf/2026/index.html">
+              <img src="images/nf/2026/top.webp" alt="" loading="lazy" />
+              <div class="home-activity-copy">
+                <h3>NF出展</h3>
+                <p>2026年度は、各創作物の頒布や踊ってみた企画のほか、
+                  謎解きやデジタルアート展示を行いました。</p>
+              </div>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <div class="two-columns home-updates">
         <section id="news" class="essay">
-          <h2>News</h2>
+          <h2>NEWS<span class="h2-subtitle">お知らせ</span></h2>
           <article>
-            <h3>2026年度新歓情報</h3>
+            <h3>2026年度新歓情報！</h3>
             <p>
               2026年度新歓講座を開催します！
               全ての講座でオンライン配信いたします。
-              詳細は<a href="./sinkan/2026/index.html">こちら</a>をご覧ください。
             </p>
-            <p>
-              また、会員は年間通して募集中です！(入会申請は<a href="./contact.html#join">こちら</a>から)
-            </p>
+            <div class="action-buttons">
+              <a class="action-button" href="./sinkan/2026/index.html">新歓ページ</a>
+            </div>
           </article>
           <article>
-            <h3>2026年度NF情報</h3>
+            <h3>2026年度NF情報！</h3>
             <p>
               2026年度NF情報をお届けします！
               今年はMMDライブや脱出ゲーム、参加型スクリーンアート、踊ってみたなど盛りだくさんです！
-              詳細は<a href="./nf/2026/index.html">こちら</a>をご覧ください。
             </p>
+            <div class="action-buttons">
+              <a class="action-button" href="./nf/2026/index.html">NFページ</a>
+            </div>
           </article>
           <article>
-            <h3>室戸みあ UTAU音声ライブラリ誕生</h3>
-            <p>
-              室戸みあのUTAU音声ライブラリが完成しました！
-              <a href="muroto-mia.html">詳細はこちら</a>
-            </p>
+            <h3>室戸みあ UTAU音声ライブラリ誕生！</h3>
+            <p>室戸みあのUTAU音声ライブラリが完成しました！</p>
+            <div class="action-buttons">
+              <a class="action-button" href="muroto-mia.html">室戸みあについて</a>
+            </div>
+          </article>
+          <article>
+            <h3>会員募集中！</h3>
+            <p>年間通して会員を募集中です。大学生・大学院生であれば、だれでも入会できます。</p>
+            <div class="action-buttons">
+              <a class="action-button" href="./contact.html#join">入会申請</a>
+            </div>
           </article>
         </section>
 

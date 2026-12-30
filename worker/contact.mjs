@@ -94,6 +94,9 @@ async function sendContact(request, env, url) {
   if (input?.kind !== "join" && input?.kind !== "inquiry") {
     return json({ message: "送信するフォームが正しくありません。" }, 400);
   }
+  if (input.privacyConsent !== "accepted") {
+    return json({ message: "プライバシーポリシーへの同意が必要です。" }, 400);
+  }
   const email = field(input.email);
   if (email.length > 254 || !emailPattern.test(email)) {
     return json({ message: "メールアドレスを確認してください。" }, 400);
